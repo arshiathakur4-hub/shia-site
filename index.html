@@ -2,26 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shia and Her Privileges</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Figtree:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root {
-  --ink: #1F0C05;
-  --cherry: #530309;
-  --cocoa: #5D3B2D;
-  --champagne: #C6AE93;
-  --pearl: #E8E2DA;
-  --paper: #F6F2EC;
-  --white: #FDFBF7;
-  --tomato: var(--cherry);
-  --butter: var(--champagne);
-  --lilac: var(--pearl);
-  --blush: #E8D9C5;
-  --mint: #EFE8DE;
-  --sky: #DCD0BF;
+  --ink: #1F0C05; --cherry: #530309; --cocoa: #5D3B2D; --champagne: #C6AE93;
+  --pearl: #E8E2DA; --paper: #F6F2EC; --white: #FDFBF7;
+  --butter: var(--champagne); --blush: #E8D9C5; --mint: #EFE8DE; --sky: #DCD0BF;
   --display: "Instrument Serif", "Times New Roman", serif;
   --mono: "DM Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -29,10 +19,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body {
-  margin: 0; background: var(--paper); color: var(--ink);
-  font-family: var(--body); font-size: 17px; line-height: 1.55;
-}
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55; }
 body.locked { overflow: hidden; }
 h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
 p { margin: 0; }
@@ -40,7 +27,6 @@ a { color: inherit; }
 button, input, textarea, select { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--champagne); outline-offset: 3px; }
 
-/* dark block: black cherry with a hand-coded lattice */
 #splash, .band {
   color: var(--paper);
   background:
@@ -51,10 +37,8 @@ button, input, textarea, select { font: inherit; color: inherit; }
 
 /* ---------- splash ---------- */
 #splash {
-  position: fixed; inset: 0; z-index: 50;
-  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
-  gap: 32px; padding: 24px clamp(20px, 6vw, 80px);
-  transition: transform .8s cubic-bezier(.77,0,.18,1);
+  position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  gap: 32px; padding: 24px clamp(20px, 6vw, 80px); transition: transform .8s cubic-bezier(.77,0,.18,1);
 }
 #splash.gone { transform: translateY(-101%); }
 #splash h1 { font-size: clamp(54px, 12vw, 170px); line-height: .92; max-width: 13ch; }
@@ -71,15 +55,14 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .btn.alt { background: var(--paper); color: var(--cherry); }
 .btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--cocoa); }
 .btn.ghost-l { background: transparent; color: var(--paper); border: 1.5px solid rgba(246,242,236,.55); }
+.btn[disabled] { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
 #splash .btn { background: var(--paper); color: var(--cherry); }
 
-/* ---------- header band (with your Diet Coke hand photo behind it) ---------- */
+/* ---------- header band ---------- */
 .band { position: relative; isolation: isolate; border-bottom: 1px solid var(--champagne); box-shadow: 0 6px 0 -3px var(--paper), 0 7px 0 -3px var(--champagne); margin-bottom: 40px; }
 .band::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background:
-    linear-gradient(90deg, rgba(83,3,9,.94) 0%, rgba(83,3,9,.62) 55%, rgba(31,12,5,.2) 100%),
-    url("diet-coke.jpg") center 38% / cover no-repeat;
+  background: linear-gradient(90deg, rgba(83,3,9,.94) 0%, rgba(83,3,9,.62) 55%, rgba(31,12,5,.2) 100%), url("diet-coke.jpg") center 38% / cover no-repeat;
 }
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
 .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; flex-wrap: wrap; }
@@ -91,20 +74,39 @@ button, input, textarea, select { font: inherit; color: inherit; }
 }
 .nav .go { background: var(--paper); color: var(--cherry); border-color: var(--paper); }
 .hero { padding: 36px 0 72px; display: grid; gap: 18px; justify-items: start; }
-.hero .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--champagne); }
+.hero .eyebrow { color: var(--champagne); opacity: 1; }
 .hero h1 { font-size: clamp(52px, 10vw, 132px); line-height: .92; max-width: 13ch; }
 .hero h1 em { color: var(--champagne); }
 .hero p { max-width: 46ch; font-size: 19px; opacity: .92; }
 .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
 
+/* ---------- games section ---------- */
+.arcade-title { font-size: clamp(46px, 7vw, 80px); font-style: italic; margin-bottom: 16px; }
+.arcade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; margin-bottom: 32px; scroll-margin-top: 16px; }
+.game-box { border-radius: 22px; padding: 20px; background: var(--ink); color: var(--paper); display: grid; gap: 12px; align-content: start; }
+.game-box.red { background: var(--cherry); }
+.game-box h3 { font-size: 38px; }
+.maze-hud { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 14px; scroll-margin-top: 10px; }
+.maze-wrap { position: relative; width: min(100%, 420px); justify-self: center; aspect-ratio: 11 / 13; }
+.maze-wrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 12px; }
+.playing .maze-wrap canvas { touch-action: none; }
+.maze-over { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 12px; text-align: center; padding: 20px; background: rgba(31,12,5,.9); border-radius: 12px; overflow: auto; }
+.maze-over[hidden] { display: none; }
+.maze-msg { text-align: center; min-height: 1.5em; font-weight: 600; color: var(--champagne); }
+.pad { display: grid; grid-template-columns: repeat(3, 72px); justify-content: center; gap: 6px; }
+.pad button { height: 48px; border-radius: 10px; border: 1.5px solid var(--champagne); background: transparent; color: var(--paper); font-size: 20px; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; }
+.pad button:active { background: var(--champagne); color: var(--ink); }
+.pad [data-dir="up"] { grid-column: 2; }
+.pad [data-dir="left"] { grid-column: 1; grid-row: 2; }
+.pad [data-dir="down"] { grid-column: 2; grid-row: 2; }
+.pad [data-dir="right"] { grid-column: 3; grid-row: 2; }
+.run-preview { width: min(100%, 420px); justify-self: center; aspect-ratio: 11 / 13; border-radius: 12px; display: block; cursor: pointer; }
+
 /* ---------- board ---------- */
 .board { columns: 4 250px; column-gap: 16px; padding-bottom: 80px; }
 .tile {
-  break-inside: avoid; margin: 0 0 16px; padding: 24px;
-  border-radius: 18px; display: grid; gap: 12px; align-content: start;
-  background: var(--white); border: 1px solid rgba(83,3,9,.12);
-  transition: transform .2s ease, box-shadow .2s ease;
-  animation: rise .6s ease both;
+  break-inside: avoid; margin: 0 0 16px; padding: 24px; border-radius: 18px; display: grid; gap: 12px; align-content: start;
+  background: var(--white); border: 1px solid rgba(83,3,9,.12); transition: transform .2s ease, box-shadow .2s ease; animation: rise .6s ease both;
 }
 .tile:hover { transform: translateY(-4px); box-shadow: 0 14px 0 rgba(83,3,9,.08); }
 @keyframes rise { from { transform: translateY(18px); } }
@@ -116,26 +118,14 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .c-lilac { background: var(--pearl); }
 .c-tomato { background: var(--cherry); color: var(--paper); border-color: transparent; }
 .c-ink { background: var(--ink); color: var(--paper); border-color: transparent; }
-.c-ink .btn.alt, .c-tomato .btn.alt { background: var(--paper); color: var(--cherry); }
-
-/* your photo in the About me tile */
-.me-photo {
-  aspect-ratio: 3 / 4; border-radius: 999px 999px 16px 16px; overflow: hidden;
-  background: repeating-linear-gradient(135deg, var(--champagne) 0 2px, var(--pearl) 2px 16px);
-}
+.me-photo { aspect-ratio: 3 / 4; border-radius: 999px 999px 16px 16px; overflow: hidden; background: repeating-linear-gradient(135deg, var(--champagne) 0 2px, var(--pearl) 2px 16px); }
 .me-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block; }
-
-/* photo tiles in different shapes, with captions */
 .photo-tile { padding: 14px; gap: 10px; }
-.photo-tile .pic {
-  overflow: hidden;
-  background: repeating-linear-gradient(135deg, var(--champagne) 0 2px, var(--pearl) 2px 16px);
-}
+.photo-tile .pic { overflow: hidden; background: repeating-linear-gradient(135deg, var(--champagne) 0 2px, var(--pearl) 2px 16px); }
 .photo-tile .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .shape-circle .pic { aspect-ratio: 1; border-radius: 50%; }
 .shape-arch .pic { aspect-ratio: 3 / 4; border-radius: 999px 999px 16px 16px; }
 .photo-tile figcaption { font-family: var(--display); font-style: italic; font-size: 26px; line-height: 1.05; text-align: center; padding: 2px 6px 6px; }
-
 .strike { text-decoration: line-through; text-decoration-thickness: 2px; opacity: .7; }
 .book { display: grid; gap: 4px; border-left: 6px solid var(--cherry); padding-left: 14px; }
 .book strong { font-family: var(--display); font-weight: 400; font-size: 32px; line-height: 1; }
@@ -149,38 +139,23 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .list b { font-family: var(--display); font-weight: 400; font-size: 22px; line-height: 1.1; }
 .field { display: grid; gap: 6px; }
 .field label, .lbl { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
-.input {
-  width: 100%; border: 1.5px solid var(--cocoa); background: var(--white); border-radius: 8px; padding: 10px 14px;
-}
+.input { width: 100%; border: 1.5px solid var(--cocoa); background: var(--white); border-radius: 8px; padding: 10px 14px; }
 textarea.input { resize: vertical; min-height: 84px; }
 select.input { appearance: auto; }
 .status { font-size: 14px; font-weight: 500; min-height: 1.4em; }
 .fine { font-size: 14px; opacity: .8; }
-.stars { display: flex; gap: 2px; }
-.star { border: 0; background: none; cursor: pointer; font-size: 26px; line-height: 1; padding: 2px; color: rgba(83,3,9,.25); transition: transform .12s ease; }
-.star:hover { transform: scale(1.2); }
-.star.on { color: var(--cherry); }
-.c-ink .star { color: rgba(246,242,236,.35); }
-.c-ink .star.on { color: var(--champagne); }
-.btn[disabled] { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
 
-/* ---------- pop-up windows (quiz, date questions, date run) ---------- */
+/* ---------- pop-up windows ---------- */
 .modal { position: fixed; inset: 0; z-index: 40; display: none; background: rgba(31,12,5,.7); overflow-y: auto; padding: 20px; }
 .modal.open { display: block; }
-.qcard {
-  max-width: 600px; margin: 4vh auto; background: var(--paper); border-radius: 22px; padding: clamp(20px, 4vw, 36px);
-  display: grid; gap: 20px; position: relative;
-}
+.qcard { max-width: 600px; margin: 4vh auto; background: var(--paper); border-radius: 22px; padding: clamp(20px, 4vw, 36px); display: grid; gap: 20px; position: relative; }
 .qtop { display: flex; align-items: center; gap: 14px; }
 .qprog { flex: 1; height: 8px; border-radius: 99px; background: rgba(83,3,9,.14); overflow: hidden; }
 .qprog i { display: block; height: 100%; background: var(--cherry); border-radius: 99px; transition: width .35s ease; }
 .qclose { border: 1px solid var(--cocoa); background: transparent; border-radius: 999px; width: 40px; height: 40px; cursor: pointer; font-size: 20px; line-height: 1; }
 .qcard h2 { font-size: clamp(34px, 6vw, 52px); }
 .opts { display: grid; gap: 10px; }
-.opt {
-  text-align: left; border: 1.5px solid var(--cocoa); background: var(--white); border-radius: 12px; padding: 14px 18px;
-  cursor: pointer; font-weight: 500; transition: transform .12s ease, background .12s ease;
-}
+.opt { text-align: left; border: 1.5px solid var(--cocoa); background: var(--white); border-radius: 12px; padding: 14px 18px; cursor: pointer; font-weight: 500; transition: transform .12s ease, background .12s ease; }
 .opt:hover { background: var(--champagne); transform: translateX(4px); }
 .rate-card { padding: 14px; border-radius: 16px; }
 .rate-img { width: 100%; display: block; border-radius: 10px; }
@@ -190,75 +165,51 @@ select.input { appearance: auto; }
 .qnav { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 .zone { position: relative; height: 150px; border-radius: 16px; background: var(--white); border: 1px solid rgba(83,3,9,.15); overflow: hidden; }
 .zone .btn { position: absolute; }
-#yesBtn { left: 16px; top: 50%; transform: translateY(-50%); background: var(--cherry); }
+#yesBtn { left: 16px; top: 50%; transform: translateY(-50%); }
 #noBtn { left: calc(100% - 130px); top: calc(50% - 24px); background: var(--ink); transition: left .22s cubic-bezier(.3,1.6,.5,1), top .22s cubic-bezier(.3,1.6,.5,1); }
 .taunt { min-height: 1.5em; font-weight: 600; }
 .score { font-family: var(--display); font-size: clamp(100px, 26vw, 170px); line-height: .85; }
 .verdict { padding: 22px; border-radius: 16px; display: grid; gap: 8px; }
 .stamp { display: inline-block; justify-self: start; padding: 5px 12px; border-radius: 4px; background: var(--cherry); color: var(--paper); font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
 
-/* ---------- date run game ---------- */
-.stage {
-  position: relative; height: min(60vh, 480px); min-height: 360px; border-radius: 16px; overflow: hidden;
-  background: var(--cherry); border-left: 10px solid var(--champagne); border-right: 10px solid var(--champagne);
-  touch-action: none; user-select: none; -webkit-user-select: none; cursor: ew-resize;
-}
-.stage::before {
-  content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% - 2px); width: 4px; opacity: .6;
-  background: linear-gradient(var(--champagne) 50%, transparent 50%) 0 0 / 4px 44px;
-  animation: road .5s linear infinite;
-}
-@keyframes road { to { background-position: 0 44px; } }
-.ask {
-  position: absolute; top: 10px; left: 10px; right: 10px; z-index: 2; pointer-events: none;
-  background: var(--paper); border-radius: 12px; padding: 10px 14px; text-align: center;
-  font-family: var(--display); font-style: italic; font-size: 28px; line-height: 1.05;
-}
-.gates { position: absolute; top: 0; left: 0; right: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 0 10px; }
-.gate {
-  height: 92px; display: grid; place-items: center; text-align: center; padding: 10px;
-  border-radius: 50px 50px 12px 12px; background: var(--pearl); border: 2px solid var(--champagne); font-weight: 600; line-height: 1.2;
-}
-.gate.lean { background: var(--champagne); border-color: var(--paper); }
-.gate.picked { background: var(--ink); color: var(--paper); transform: scale(1.05); }
-.runner { position: absolute; z-index: 1; bottom: 10px; left: 50%; width: 72px; height: 104px; transform: translateX(-50%); pointer-events: none; }
-.runner img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.doll i { position: absolute; display: block; background: var(--ink); }
-.doll .head { left: 18px; top: 2px; width: 36px; height: 36px; border-radius: 50%; }
-.doll .torso { left: 15px; top: 34px; width: 42px; height: 46px; border-radius: 22px 22px 8px 8px; background: var(--champagne); }
-.doll .leg { top: 78px; width: 10px; height: 26px; border-radius: 6px; animation: step .3s ease-in-out infinite alternate; }
-.doll .leg.a { left: 23px; }
-.doll .leg.b { left: 39px; animation-delay: -.3s; }
-@keyframes step { from { height: 26px; } to { height: 14px; } }
+/* ---------- date run (full screen) ---------- */
+.stage { position: fixed; inset: 0; z-index: 2; overflow: hidden; background: var(--ink); touch-action: none; user-select: none; -webkit-user-select: none; cursor: ew-resize; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hud { position: absolute; z-index: 3; top: max(12px, env(safe-area-inset-top)); left: 12px; right: 64px; max-width: 560px; margin: 0 auto; background: var(--paper); border-radius: 14px; padding: 10px 14px; text-align: center; pointer-events: none; }
+.hud .ask { font-family: var(--display); font-style: italic; font-size: clamp(28px, 5vw, 42px); line-height: 1.05; }
+.hud .hint { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+.stage .xbtn { position: absolute; z-index: 4; top: max(12px, env(safe-area-inset-top)); right: 12px; background: var(--paper); }
+.gate { position: absolute; z-index: 2; left: 0; top: 0; min-height: 100px; display: grid; place-items: center; text-align: center; padding: 16px 12px; border-radius: 60px 60px 14px 14px; background: var(--pearl); border: 3px solid var(--champagne); font-family: var(--display); font-style: italic; font-size: clamp(24px, 3.4vw, 34px); line-height: 1.05; box-shadow: 0 0 30px rgba(246,242,236,.35); pointer-events: none; will-change: transform; }
+.gate.lean { background: var(--paper); border-color: var(--paper); box-shadow: 0 0 55px rgba(246,242,236,.9); }
+.gate.picked { background: var(--cherry); color: var(--paper); }
+.gate.missed { opacity: .2; }
 .receipt { background: var(--white); border: 1.5px dashed var(--cocoa); border-radius: 12px; padding: 18px; display: grid; gap: 10px; font-family: var(--mono); font-size: 13px; }
 .receipt div { display: flex; justify-content: space-between; gap: 14px; padding-bottom: 8px; border-bottom: 1px dotted rgba(83,3,9,.3); }
 .receipt b { text-align: right; font-weight: 500; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .tile, #splash, .btn, .opt, #noBtn, .qprog i, .star, .stage::before, .doll .leg { transition: none; animation: none; }
+  .tile, #splash, .btn, .opt, #noBtn, .qprog i { transition: none; animation: none; }
 }
 </style>
 </head>
 <body class="locked">
 
-<!-- Screen one -->
 <section id="splash" aria-label="Welcome">
   <h1>Be prepared for your <em>flabbers</em> to be&nbsp;gasted.</h1>
-  <p>A tiny website with strong opinions, a reading list and a compatibility test.</p>
+  <p>A tiny website with strong opinions, a reading list, two games and a compatibility test.</p>
   <button class="btn" id="enterBtn" type="button">Gast me</button>
 </section>
 
-<!-- Screen two -->
 <div class="band" id="top">
   <div class="wrap">
     <header class="topbar">
       <a class="logo" href="#top">Shia &amp; her privileges</a>
       <nav class="nav" aria-label="Sections">
         <a href="#board">The board</a>
+        <a href="#arcade">Games</a>
         <a href="https://substack.com/@itsprout" target="_blank" rel="noopener">Substack</a>
         <button type="button" data-open-dq>Date questions</button>
-        <button type="button" data-open-run>Play</button>
         <button class="go" type="button" data-open-quiz>Are we compatible?</button>
       </nav>
     </header>
@@ -268,43 +219,66 @@ select.input { appearance: auto; }
       <p>Look around, steal a book idea, and take the quiz if you are feeling brave. It ends with a verdict, and the verdict is final.</p>
       <div class="hero-actions">
         <button class="btn alt" type="button" data-open-quiz>Take the quiz</button>
-        <button class="btn ghost-l" type="button" data-open-run>Go on a date run</button>
+        <a class="btn ghost-l" href="#arcade">Play with me</a>
         <a class="btn ghost-l" href="https://substack.com/@itsprout" target="_blank" rel="noopener">Read my Substack</a>
       </div>
     </section>
   </div>
 </div>
+
 <div class="wrap">
+  <section id="arcade" style="scroll-margin-top:16px">
+    <h2 class="arcade-title">Play with me</h2>
+    <div class="arcade">
+      <div class="game-box" id="mazeBox">
+        <span class="eyebrow">Game one</span>
+        <h3>The date maze</h3>
+        <p class="fine">Collect the good stuff. Dodge the bad behaviour.</p>
+        <div class="maze-hud" id="mazeHud"><span id="mazeScore">Date points: 0</span><span id="mazeTime">45s</span></div>
+        <div class="maze-wrap">
+          <canvas id="mazeCv" aria-label="Maze game"></canvas>
+          <div class="maze-over" id="mazeOver">
+            <h3 id="mazeTitle">Ready?</h3>
+            <p id="mazeText">💐 🌳 🍨 are good. 👻 ⏰ 📱 are very bad. Swipe, tap the arrows or use your keyboard.</p>
+            <button class="btn alt" type="button" id="mazeStart">Start</button>
+          </div>
+        </div>
+        <p class="maze-msg" id="mazeMsg" role="status"></p>
+        <div class="pad" id="pad">
+          <button type="button" data-dir="up" aria-label="Up">&#8593;</button>
+          <button type="button" data-dir="left" aria-label="Left">&#8592;</button>
+          <button type="button" data-dir="down" aria-label="Down">&#8595;</button>
+          <button type="button" data-dir="right" aria-label="Right">&#8594;</button>
+        </div>
+      </div>
+      <div class="game-box red">
+        <span class="eyebrow">Game two</span>
+        <h3>The date run</h3>
+        <p class="fine">Sprint into your answers and get a receipt for our date.</p>
+        <canvas class="run-preview" id="runPreview" data-open-run aria-hidden="true"></canvas>
+        <button class="btn alt" style="justify-self:center" type="button" data-open-run>Start running</button>
+      </div>
+    </div>
+  </section>
+
   <main class="board" id="board">
 
     <article class="tile c-lilac">
-      <div class="me-photo">
-        <img src="me.jpg" alt="Shia with dark hair and burgundy streaks, resting her chin on her hand" onerror="this.style.display='none'">
-      </div>
+      <div class="me-photo"><img src="me.jpg" alt="Shia with dark hair and burgundy streaks, resting her chin on her hand" onerror="this.style.display='none'"></div>
       <h2>About me</h2>
       <p>Hi, I'm Shia. I'm 5'9". I'm getting used to wearing heels, because the long-term goal is to become a tree. I read, I write, I cook, and I vibe-code things like this at midnight.</p>
-    </article>
-
-    <article class="tile c-tomato">
-      <span class="eyebrow">Mini game</span>
-      <h2>The date run</h2>
-      <p>Run into the answers you want. At the end you get a receipt for our date.</p>
-      <button class="btn alt" style="justify-self:start" type="button" data-open-run>Start running</button>
     </article>
 
     <article class="tile c-tomato">
       <span class="eyebrow">Substack</span>
       <h2>Read my Substack <span class="strike">because I'm depressed</span></h2>
       <p>Because I'm conceited and think I'm better than everyone else.</p>
-      <a class="btn alt" style="justify-self:start;text-decoration:none" href="https://substack.com/@itsprout" target="_blank" rel="noopener">Go read it</a>
+      <a class="btn alt" style="justify-self:start" href="https://substack.com/@itsprout" target="_blank" rel="noopener">Go read it</a>
     </article>
 
     <article class="tile c-butter">
       <span class="eyebrow">Currently reading</span>
-      <div class="book">
-        <strong>The Familiar</strong>
-        <span>by Leigh Bardugo</span>
-      </div>
+      <div class="book"><strong>The Familiar</strong><span>by Leigh Bardugo</span></div>
       <!-- change width:40% in the .bar i rule near the top to show how far you are -->
       <div class="bar" role="img" aria-label="40 percent read"><i></i></div>
       <p>I read Six of Crows, and now I will read every book by her, because she is the one.</p>
@@ -332,7 +306,7 @@ select.input { appearance: auto; }
     </article>
 
     <article class="tile c-blush">
-      <p class="meme nostars">Cashing in on Hinge by cracking jokes and gatekeeping my face.
+      <p class="meme">Cashing in on Hinge by cracking jokes and gatekeeping my face.
 It's always nice to be surprised.</p>
     </article>
 
@@ -345,14 +319,8 @@ It's always nice to be surprised.</p>
       <h3>Recommend me a book</h3>
       <p class="fine">The good ones go straight onto my to-be-read list.</p>
       <form id="bookForm" class="field" style="gap:12px" novalidate>
-        <div class="field">
-          <label for="bookTitle">Book and author</label>
-          <input class="input" id="bookTitle" type="text" autocomplete="off">
-        </div>
-        <div class="field">
-          <label for="bookWhy">Why this one?</label>
-          <textarea class="input" id="bookWhy"></textarea>
-        </div>
+        <div class="field"><label for="bookTitle">Book and author</label><input class="input" id="bookTitle" type="text" autocomplete="off"></div>
+        <div class="field"><label for="bookWhy">Why this one?</label><textarea class="input" id="bookWhy"></textarea></div>
         <button class="btn" type="submit">Add to my list</button>
         <p class="status" id="bookStatus" role="status"></p>
       </form>
@@ -366,7 +334,7 @@ It's always nice to be surprised.</p>
     </article>
 
     <article class="tile c-butter">
-      <p class="meme nostars">My reading list, explained: I will always want to be the person who uses vocabulary the way other people use mannerisms to carry charm.
+      <p class="meme">My reading list, explained: I will always want to be the person who uses vocabulary the way other people use mannerisms to carry charm.
 Dostoevsky would be proud.</p>
     </article>
 
@@ -381,7 +349,7 @@ Dostoevsky would be proud.</p>
       <span class="eyebrow">Pinterest</span>
       <h3>The board I fuck with so hard</h3>
       <p class="fine">My vibe, in pictures.</p>
-      <a class="btn" style="justify-self:start;text-decoration:none" href="https://www.pinterest.com/iamgrootest/" target="_blank" rel="noopener">Open the board</a>
+      <a class="btn" style="justify-self:start" href="https://www.pinterest.com/iamgrootest/" target="_blank" rel="noopener">Open the board</a>
     </article>
 
     <article class="tile">
@@ -421,29 +389,15 @@ Dostoevsky would be proud.</p>
       <h3>Plan something with me</h3>
       <p class="fine">Pick a thing and a date. I'll see it and decide whether to say yes.</p>
       <form id="planForm" class="field" style="gap:12px" novalidate>
-        <div class="field">
-          <label for="planWhat">What</label>
+        <div class="field"><label for="planWhat">What</label>
           <select class="input" id="planWhat">
-            <option>The Bangalore aquarium</option>
-            <option>A museum</option>
-            <option>A sushi-making workshop</option>
-            <option>A cocktail workshop</option>
-            <option>A food crawl</option>
-            <option>A black coffee, obviously</option>
+            <option>The Bangalore aquarium</option><option>A museum</option><option>A sushi-making workshop</option>
+            <option>A cocktail workshop</option><option>A food crawl</option><option>A black coffee, obviously</option>
           </select>
         </div>
-        <div class="field">
-          <label for="planDate">When</label>
-          <input class="input" id="planDate" type="date">
-        </div>
-        <div class="field">
-          <label for="planName">Your name</label>
-          <input class="input" id="planName" type="text" autocomplete="name">
-        </div>
-        <div class="field">
-          <label for="planContact">How can I reach you?</label>
-          <input class="input" id="planContact" type="text" autocomplete="off">
-        </div>
+        <div class="field"><label for="planDate">When</label><input class="input" id="planDate" type="date"></div>
+        <div class="field"><label for="planName">Your name</label><input class="input" id="planName" type="text" autocomplete="name"></div>
+        <div class="field"><label for="planContact">How can I reach you?</label><input class="input" id="planContact" type="text" autocomplete="off"></div>
         <button class="btn" type="submit">Send the plan</button>
         <p class="status" id="planStatus" role="status"></p>
       </form>
@@ -469,53 +423,36 @@ Deleted the app.<small>True story</small></p>
   </main>
 </div>
 
-<!-- Quiz -->
 <div class="modal" id="quiz" role="dialog" aria-modal="true" aria-label="Compatibility quiz">
   <div class="qcard">
-    <div class="qtop">
-      <div class="qprog" aria-hidden="true"><i id="qbar" style="width:0%"></i></div>
-      <button class="qclose" id="qclose" type="button" aria-label="Close quiz">&times;</button>
-    </div>
+    <div class="qtop"><div class="qprog" aria-hidden="true"><i id="qbar" style="width:0%"></i></div><button class="qclose" id="qclose" type="button" aria-label="Close quiz">&times;</button></div>
     <div id="qbody" style="display:grid;gap:20px"></div>
   </div>
 </div>
 
-<!-- Date questions -->
 <div class="modal" id="dq" role="dialog" aria-modal="true" aria-label="Simple date questions">
   <div class="qcard">
-    <div class="qtop">
-      <div class="qprog" aria-hidden="true"><i id="dbar" style="width:0%"></i></div>
-      <button class="qclose" id="dclose" type="button" aria-label="Close questions">&times;</button>
-    </div>
+    <div class="qtop"><div class="qprog" aria-hidden="true"><i id="dbar" style="width:0%"></i></div><button class="qclose" id="dclose" type="button" aria-label="Close questions">&times;</button></div>
     <div id="dbody" style="display:grid;gap:20px"></div>
   </div>
 </div>
 
-<!-- Date run -->
 <div class="modal" id="run" role="dialog" aria-modal="true" aria-label="The date run game">
   <div class="qcard">
-    <div class="qtop">
-      <div class="qprog" aria-hidden="true"><i id="rbar" style="width:0%"></i></div>
-      <button class="qclose" id="rclose" type="button" aria-label="Close game">&times;</button>
-    </div>
+    <div class="qtop"><div class="qprog" aria-hidden="true"><i id="rbar" style="width:0%"></i></div><button class="qclose" id="rclose" type="button" aria-label="Close game">&times;</button></div>
     <div id="rbody" style="display:grid;gap:16px"></div>
   </div>
 </div>
 
 <script>
-/* ---- Settings you will edit ----
-   FORM_ENDPOINT: your Formspree form URL, so messages reach your inbox. */
+/* ---- Settings you will edit ---- */
 const FORM_ENDPOINT = "https://formspree.io/f/mljbzodv";
-const MATCH_THRESHOLD = 60; // score out of 100 needed for "You should match"
+const MATCH_THRESHOLD = 60;
 
 async function sendToShia(payload) {
   if (!FORM_ENDPOINT) return { ok: false, preview: true };
   try {
-    const r = await fetch(FORM_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(payload)
-    });
+    const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload) });
     return { ok: r.ok };
   } catch (e) { return { ok: false }; }
 }
@@ -524,6 +461,7 @@ function say(el, r, okText) {
   else if (r.preview) el.textContent = "Preview mode: nothing was sent, because no form is connected yet.";
   else el.textContent = "That didn't go through. Please try again in a moment.";
 }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
 
 /* ---- splash ---- */
 const splash = document.getElementById("splash");
@@ -533,37 +471,20 @@ document.getElementById("enterBtn").addEventListener("click", () => {
   setTimeout(() => { splash.style.display = "none"; }, 900);
 });
 
-/* ---- book recommendation ---- */
-document.getElementById("bookForm").addEventListener("submit", async (e) => {
+/* ---- forms on the board ---- */
+document.getElementById("bookForm").addEventListener("submit", async e => {
   e.preventDefault();
-  const t = document.getElementById("bookTitle").value.trim();
-  const w = document.getElementById("bookWhy").value.trim();
+  const t = document.getElementById("bookTitle").value.trim(), w = document.getElementById("bookWhy").value.trim();
   const st = document.getElementById("bookStatus");
   if (!t) { st.textContent = "Add a book title first."; return; }
   st.textContent = "Sending...";
   const r = await sendToShia({ type: "book recommendation", book: t, why: w });
   say(st, r, "Added to the list. Thank you.");
-  if (r.ok) { e.target.reset(); }
+  if (r.ok) e.target.reset();
 });
-
-/* ---- stars on memes (tiles marked "nostars" are skipped) ---- */
-document.querySelectorAll(".tile .meme:not(.nostars)").forEach(m => {
-  const row = document.createElement("div");
-  row.className = "stars"; row.setAttribute("role", "group"); row.setAttribute("aria-label", "Rate this meme");
-  for (let n = 1; n <= 5; n++) {
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "star"; b.textContent = "\u2605";
-    b.setAttribute("aria-label", n + (n > 1 ? " stars" : " star"));
-    b.addEventListener("click", () => row.querySelectorAll(".star").forEach((x, k) => x.classList.toggle("on", k < n)));
-    row.appendChild(b);
-  }
-  m.parentElement.appendChild(row);
-});
-
-/* ---- plan something ---- */
 const planDate = document.getElementById("planDate");
 planDate.min = new Date().toISOString().slice(0, 10);
-document.getElementById("planForm").addEventListener("submit", async (e) => {
+document.getElementById("planForm").addEventListener("submit", async e => {
   e.preventDefault();
   const st = document.getElementById("planStatus"), contact = document.getElementById("planContact").value.trim();
   if (!planDate.value) { st.textContent = "Pick a date first."; return; }
@@ -574,72 +495,45 @@ document.getElementById("planForm").addEventListener("submit", async (e) => {
 });
 
 /* =====================================================================
-   QUIZ
-   Choice options are written as [label, points, followUps].
-   followUps (optional) is a list of extra questions asked right after that answer.
-   Follow-up choices add bonus points; the final score is capped at 100.
-   Text questions get their "w" points only if the answer is 15+ characters.
+   COMPATIBILITY QUIZ. Choices are [label, points, followUps].
    ===================================================================== */
-const quiz = document.getElementById("quiz");
-const qbody = document.getElementById("qbody");
-const qbar = document.getElementById("qbar");
-
+const quiz = document.getElementById("quiz"), qbody = document.getElementById("qbody"), qbar = document.getElementById("qbar");
 const T = (id, q, sub, ph, w) => ({ id, type: "text", q, sub: sub || "", ph: ph || "", w: w || 0 });
 const FLAG = [["Green flag", 10], ["Red flag", 3], ["Depends, and I'll explain later", 7]];
-
-/* follow-up questions */
 const FK = { id: "fk", type: "choice", q: "What kind of fiction?", sub: "Closest match.", opts: [
-  ["Fantasy, the Lord of the Rings or Harry Potter kind", 8],
-  ["Dark academia and literary", 10],
-  ["Mystery and thrillers", 8],
-  ["Romance", 6],
+  ["Fantasy, the Lord of the Rings or Harry Potter kind", 8], ["Dark academia and literary", 10], ["Mystery and thrillers", 8], ["Romance", 6],
   ["Something else, let me tell you", 6, [T("fk_x", "Which kind?", "", "I read...")]]
 ]};
 const NK = { id: "nk", type: "choice", q: "What kind of non-fiction?", sub: "Closest match.", opts: [
-  ["Big ideas, like Sapiens", 9],
-  ["Essays and memoir", 9],
-  ["Straight-talking, like The Subtle Art of Not Giving a F*ck", 5],
-  ["Self-help, like Atomic Habits", 4],
+  ["Big ideas, like Sapiens", 9], ["Essays and memoir", 9], ["Straight-talking, like The Subtle Art of Not Giving a F*ck", 5], ["Self-help, like Atomic Habits", 4],
   ["Something else, let me tell you", 5, [T("nk_x", "Which kind?", "", "I read...")]]
 ]};
 const PK = { id: "pk", type: "choice", q: "What kind of podcasts?", opts: [
-  ["Stories, culture, comedy or true crime", 7],
-  ["Books and ideas", 8],
-  ["Money, hustle and productivity", 1],
+  ["Stories, culture, comedy or true crime", 7], ["Books and ideas", 8], ["Money, hustle and productivity", 1],
   ["Something else, let me tell you", 4, [T("pk_x", "Which ones?", "", "I listen to...")]]
 ]};
 const NR = { id: "nr", type: "choice", q: "What do you read, then?", sub: "Anything counts: articles, comics, fanfic.", opts: [
-  ["Nothing at all", 0],
-  ["Podcasts, if those count", 3, [PK]],
+  ["Nothing at all", 0], ["Podcasts, if those count", 3, [PK]],
   ["Something else, let me tell you", 3, [T("nr_x", "What is it?", "", "I read...")]]
 ]};
 const WHY = T("ap_why", "Why?", "Optional, but I will read it.", "Because...");
 const LEFT = { id: "left", type: "choice", q: "Someone is political and radically left.", sub: "Red flag or green flag?", opts: FLAG };
 const LANGNEXT = [T("lang_next", "What are you learning, or want to learn?", "Duolingo streak counts.", "I'm learning... / I want to learn...")];
 
-/* the main question list, in order */
 const BASE = [
   { id: "genre", type: "choice", q: "Fiction or non-fiction?", sub: "Choose wisely. I'm watching.", opts: [
-    ["Fiction", 10, [FK]],
-    ["Non-fiction", 7, [NK]],
-    ["Both, depending on my mood", 9, [FK, NK]],
-    ["I don't really read", 1, [NR]]
+    ["Fiction", 10, [FK]], ["Non-fiction", 7, [NK]], ["Both, depending on my mood", 9, [FK, NK]], ["I don't really read", 1, [NR]]
   ]},
   { id: "format", type: "choice", q: "How do you read?", opts: [
-    ["Paperback, with a coffee ring on page 3", 10],
-    ["Kindle, in the dark", 10],
-    ["Audiobook at 1.5x", 3],
-    ["I read the summary and nod", 1]
+    ["Paperback, with a coffee ring on page 3", 10], ["Kindle, in the dark", 10], ["Audiobook at 1.5x", 3], ["I read the summary and nod", 1]
   ]},
   { id: "articles", type: "choice", q: "Someone reads articles, essays, papers and magazines, not just books.", sub: "Red flag or green flag?", opts: FLAG },
   { id: "apolitical", type: "choice", q: "Someone is completely apolitical.", sub: "Red flag or green flag?", opts: [
-    ["Green flag", 4, [WHY, LEFT]],
-    ["Red flag", 10, [WHY]],
-    ["Depends, and I'll explain later", 7, [WHY]]
+    ["Green flag", 4, [WHY, LEFT]], ["Red flag", 10, [WHY]], ["Depends, and I'll explain later", 7, [WHY]]
   ]},
-  { id: "m1", type: "rate", q: "Rate this one.", color: "var(--butter)", img: "meme-manipulative.jpg", alt: "Meme screenshot to rate" },
-  { id: "m2", type: "rate", q: "And this one?", color: "var(--blush)", img: "meme-knife.jpg", alt: "Meme screenshot to rate" },
-  { id: "m3", type: "rate", q: "Last one.", color: "var(--sky)", img: "meme-murder.jpg", alt: "Meme screenshot to rate" },
+  { id: "m1", type: "rate", q: "Rate this one.", color: "var(--butter)", img: "meme-manipulative.jpg" },
+  { id: "m2", type: "rate", q: "And this one?", color: "var(--blush)", img: "meme-knife.jpg" },
+  { id: "m3", type: "rate", q: "Last one.", color: "var(--sky)", img: "meme-murder.jpg" },
   { id: "birth", type: "choice", q: "Older sibling, younger sibling, middle child or only child?", sub: "It says a lot, apparently.", opts: [
     ["Older", 10, [T("sib_y", "What's your favorite thing about your younger sibling?", "", "My favorite thing is...")]],
     ["Younger", 8, [T("sib_o", "What's your favorite thing about your older sibling?", "", "My favorite thing is...")]],
@@ -657,45 +551,29 @@ const BASE = [
     ["Valid", 10], ["Harsh but fair", 8], ["A bit shallow", 5], ["I'll say valid to be safe", 6]
   ]},
   { id: "day", type: "choice", q: "Pick a day for our date.", sub: "Weekdays are the better option, but I'll hear you out on weekends.", opts: [
-    ["A weekday evening", 10],
-    ["A weekday coffee", 10],
-    ["A Saturday", 6],
-    ["A Sunday", 6]
+    ["A weekday evening", 10], ["A weekday coffee", 10], ["A Saturday", 6], ["A Sunday", 6]
   ]},
   T("rec", "Recommend me a book. Why that one?", "The good ones go on my to-be-read list.", "Title, author, and your reason", 6),
   { id: "cool", type: "dodge", q: "Do you think I'm the coolest person alive?" }
 ];
-
-const MAX_POINTS = BASE.reduce((t, s) =>
-  t + (s.type === "choice" ? Math.max(...s.opts.map(o => o[1])) : s.type === "text" ? (s.w || 0) : 10), 0);
+const MAX_POINTS = BASE.reduce((t, s) => t + (s.type === "choice" ? Math.max(...s.opts.map(o => o[1])) : s.type === "text" ? (s.w || 0) : 10), 0);
 
 let flow = [], pos = 0, answers = {}, pts = {}, dodges = 0;
 const total = () => Object.values(pts).reduce((a, b) => a + b, 0);
-
-function openQuiz() {
-  flow = BASE.slice(); pos = 0; answers = {}; pts = {}; dodges = 0;
-  quiz.classList.add("open"); document.body.classList.add("locked"); render();
-}
+function openQuiz() { flow = BASE.slice(); pos = 0; answers = {}; pts = {}; dodges = 0; quiz.classList.add("open"); document.body.classList.add("locked"); render(); }
 function closeQuiz() { quiz.classList.remove("open"); document.body.classList.remove("locked"); }
 document.querySelectorAll("[data-open-quiz]").forEach(b => b.addEventListener("click", openQuiz));
 document.getElementById("qclose").addEventListener("click", closeQuiz);
-document.addEventListener("keydown", e => { if (e.key === "Escape" && quiz.classList.contains("open")) closeQuiz(); });
 
-function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
-
-/* remove follow-ups (and their follow-ups) of a question, so changing an answer starts clean */
 function drop(id) {
-  const kids = flow.filter(x => x.parent === id);
-  kids.forEach(k => { drop(k.id); delete answers[k.id]; delete pts[k.id]; });
+  flow.filter(x => x.parent === id).forEach(k => { drop(k.id); delete answers[k.id]; delete pts[k.id]; });
   flow = flow.filter(x => x.parent !== id);
 }
 function pick(s, label, p, then) {
-  drop(s.id);
-  answers[s.id] = label; pts[s.id] = p;
+  drop(s.id); answers[s.id] = label; pts[s.id] = p;
   if (then && then.length) flow.splice(flow.indexOf(s) + 1, 0, ...then.map(k => Object.assign({}, k, { parent: s.id })));
   pos++; render();
 }
-function back() { if (pos > 0) { pos--; render(); } }
 function backBtn() { return pos > 0 ? '<button class="btn ghost" type="button" id="backBtn">Back</button>' : "<span></span>"; }
 
 function render() {
@@ -704,14 +582,11 @@ function render() {
   const s = flow[pos];
   let html = '<p class="fine">Question ' + (pos + 1) + "</p><h2>" + esc(s.q) + "</h2>";
   if (s.sub) html += "<p>" + esc(s.sub) + "</p>";
-
   if (s.type === "choice") {
     html += '<div class="opts">' + s.opts.map((o, k) => '<button class="opt" type="button" data-k="' + k + '">' + esc(o[0]) + "</button>").join("") + "</div>";
     html += '<div class="qnav">' + backBtn() + "<span></span></div>";
     qbody.innerHTML = html;
-    qbody.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => {
-      const o = s.opts[+b.dataset.k]; pick(s, o[0], o[1], o[2]);
-    }));
+    qbody.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => { const o = s.opts[+b.dataset.k]; pick(s, o[0], o[1], o[2]); }));
   } else if (s.type === "text") {
     html += '<div class="field"><label for="qtext">Your answer</label><textarea class="input" id="qtext" placeholder="' + esc(s.ph) + '"></textarea></div>';
     html += '<div class="qnav">' + backBtn() + '<button class="btn" type="button" id="nextBtn">Skip</button></div>';
@@ -719,32 +594,25 @@ function render() {
     const ta = document.getElementById("qtext"), nb = document.getElementById("nextBtn");
     ta.value = answers[s.id] || ""; nb.textContent = ta.value.trim() ? "Next" : "Skip";
     ta.addEventListener("input", () => { nb.textContent = ta.value.trim() ? "Next" : "Skip"; });
-    nb.addEventListener("click", () => {
-      const v = ta.value.trim(); answers[s.id] = v; pts[s.id] = (s.w && v.length >= 15) ? s.w : 0; pos++; render();
-    });
+    nb.addEventListener("click", () => { const v = ta.value.trim(); answers[s.id] = v; pts[s.id] = (s.w && v.length >= 15) ? s.w : 0; pos++; render(); });
   } else if (s.type === "rate") {
-    html += '<div class="rate-card" style="background:' + s.color + '"><img class="rate-img" src="' + esc(s.img) + '" alt="' + esc(s.alt || "Meme to rate") + '"></div>';
     const start = answers[s.id] === undefined ? 5 : answers[s.id];
+    html += '<div class="rate-card" style="background:' + s.color + '"><img class="rate-img" src="' + esc(s.img) + '" alt="Meme screenshot to rate"></div>';
     html += '<div class="rate-row"><label class="fine" for="qrange">Cringe</label><input id="qrange" type="range" min="0" max="10" value="' + start + '"><span class="fine">Iconic</span><span class="rate-val" id="rv" aria-live="polite">' + start + '</span></div>';
     html += '<div class="qnav">' + backBtn() + '<button class="btn" type="button" id="nextBtn">Next</button></div>';
     qbody.innerHTML = html;
     const ri = qbody.querySelector(".rate-img");
-    ri.addEventListener("error", () => {
-      const p = document.createElement("p"); p.className = "fine";
-      p.textContent = "Upload " + s.img + " next to index.html to show this one.";
-      ri.replaceWith(p);
-    });
+    ri.addEventListener("error", () => { const p = document.createElement("p"); p.className = "fine"; p.textContent = "Upload " + s.img + " next to index.html to show this one."; ri.replaceWith(p); });
     const r = document.getElementById("qrange");
     r.addEventListener("input", () => { document.getElementById("rv").textContent = r.value; });
     document.getElementById("nextBtn").addEventListener("click", () => { answers[s.id] = +r.value; pts[s.id] = +r.value; pos++; render(); });
-  } else if (s.type === "dodge") {
+  } else {
     html += '<div class="zone" id="zone"><button class="btn" id="yesBtn" type="button">Yes</button><button class="btn" id="noBtn" type="button">No</button></div>';
-    html += '<p class="taunt" id="taunt" role="status"></p>';
-    html += '<div class="qnav">' + backBtn() + "<span></span></div>";
+    html += '<p class="taunt" id="taunt" role="status"></p><div class="qnav">' + backBtn() + "<span></span></div>";
     qbody.innerHTML = html;
     setupDodge(s);
   }
-  const bb = document.getElementById("backBtn"); if (bb) bb.addEventListener("click", back);
+  const bb = document.getElementById("backBtn"); if (bb) bb.addEventListener("click", () => { pos--; render(); });
 }
 
 function setupDodge(s) {
@@ -759,15 +627,11 @@ function setupDodge(s) {
     taunt.textContent = lines[Math.min(dodges - 1, lines.length - 1)];
     yes.style.padding = (14 + Math.min(dodges, 10) * 2) + "px " + (26 + Math.min(dodges, 10) * 3) + "px";
     if (dodges >= 10) { giveUp = true; no.textContent = "Ok fine, yes"; no.style.left = "calc(100% - 190px)"; no.style.top = "calc(50% - 24px)"; return; }
-    const zw = zone.clientWidth, zh = zone.clientHeight, bw = no.offsetWidth, bh = no.offsetHeight;
-    const cx = no.offsetLeft, cy = no.offsetTop;
+    const zw = zone.clientWidth, zh = zone.clientHeight, bw = no.offsetWidth, bh = no.offsetHeight, cx = no.offsetLeft, cy = no.offsetTop;
     const yr = yes.getBoundingClientRect(), zr = zone.getBoundingClientRect();
     let x, y, tries = 0;
-    do {
-      x = Math.random() * (zw - bw);
-      y = Math.random() * (zh - bh);
-      tries++;
-    } while (tries < 20 && (Math.hypot(x - cx, y - cy) < 90 || (x + bw > yr.left - zr.left - 6 && x < yr.right - zr.left + 6 && y + bh > yr.top - zr.top - 6 && y < yr.bottom - zr.top + 6)));
+    do { x = Math.random() * (zw - bw); y = Math.random() * (zh - bh); tries++; }
+    while (tries < 20 && (Math.hypot(x - cx, y - cy) < 90 || (x + bw > yr.left - zr.left - 6 && x < yr.right - zr.left + 6 && y + bh > yr.top - zr.top - 6 && y < yr.bottom - zr.top + 6)));
     no.style.left = x + "px"; no.style.top = y + "px";
   }
   no.addEventListener("pointerenter", dodge);
@@ -785,7 +649,7 @@ function renderResult() {
     html += '<form id="sendForm" class="field" style="gap:12px" novalidate>' +
       '<div class="field"><label for="sName">Your name</label><input class="input" id="sName" type="text" autocomplete="name"></div>' +
       '<div class="field"><label for="sContact">Hinge name, Instagram or email</label><input class="input" id="sContact" type="text" autocomplete="off"></div>' +
-      '<p class="fine">If you press send, your name, contact, score and answers go to me and nowhere else. Nothing is sent unless you press the button.</p>' +
+      '<p class="fine">If you press send, your name, contact, score and answers go to me through Formspree. Nothing is sent unless you press the button.</p>' +
       '<button class="btn" type="submit">Send my answers to Shia</button><p class="status" id="sStatus" role="status"></p></form>';
   } else {
     html += '<div class="verdict c-blush"><span class="stamp">Verdict</span><h2>Probably not.</h2><p>No hard feelings. Go read my Substack, because I think I\'m better than everyone else.</p></div>';
@@ -806,7 +670,7 @@ function renderResult() {
   });
 }
 
-/* ---- optional send box, used by the date questions and the date run ---- */
+/* ---- optional send box for date questions and date run ---- */
 function addSendBox(box, type, summary) {
   box.innerHTML = '<form class="field" style="gap:12px" novalidate>' +
     '<label class="field"><span class="lbl">Your name (optional)</span><input class="input" name="who" type="text" autocomplete="name"></label>' +
@@ -825,9 +689,7 @@ function addSendBox(box, type, summary) {
 }
 
 /* =====================================================================
-   SIMPLE DATE QUESTIONS
-   To show your own answer after someone replies, type it inside the quotes
-   in SHIA_SAYS. Leave it empty to show nothing.
+   SIMPLE DATE QUESTIONS. Type your own answers into SHIA_SAYS (public).
    ===================================================================== */
 const SHIA_SAYS = {
   pays: "", feminist: "", offend: "", sisters: "", friends: "", red: "", green: "",
@@ -837,24 +699,10 @@ const SHIA_SAYS = {
 const C = (id, ch, q, opts) => ({ id, ch, type: "choice", q, opts });
 const X = (id, ch, q, ph) => ({ id, ch, type: "text", q, ph });
 const POL = "The politics of it", FLG = "Flags", KIT = "Kitchen", INK = "Ink and fits", PPL = "Your people", EXT = "Two more";
-
-const COOKMORE = [
-  X("since", KIT, "When did you learn to cook?", "I learned when..."),
-  X("dish", KIT, "What's your favourite dish to cook?", "I love making...")
-];
+const COOKMORE = [X("since", KIT, "When did you learn to cook?", "I learned when..."), X("dish", KIT, "What's your favourite dish to cook?", "I love making...")];
 const WANTMORE = C("more", INK, "Do you want more?", [["Yes"], ["Maybe"], ["I'm done"]]);
-const HASINK = [
-  C("talk", INK, "Would you want to talk about them?", [
-    ["Sure", [X("story", INK, "Tell me about one.", "This one is...")]],
-    ["Not yet"]
-  ]),
-  WANTMORE
-];
-const NOINK = [C("want", INK, "Do you want to get one?", [
-  ["Yes", [X("idea", INK, "What would you get?", "I'd get...")]],
-  ["Maybe"], ["No"]
-])];
-
+const HASINK = [C("talk", INK, "Would you want to talk about them?", [["Sure", [X("story", INK, "Tell me about one.", "This one is...")]], ["Not yet"]]), WANTMORE];
+const NOINK = [C("want", INK, "Do you want to get one?", [["Yes", [X("idea", INK, "What would you get?", "I'd get...")]], ["Maybe"], ["No"]])];
 const DQ = [
   C("pays", POL, "Who do you think pays on the first date?", [["I do"], ["They do"], ["We split it"], ["Whoever asked"], ["We take turns"]]),
   C("feminist", POL, "Are you a feminist?", [["Yes"], ["No"], ["Let me explain", [X("fem_x", POL, "Go on, explain.", "For me...")]]]),
@@ -873,18 +721,12 @@ const DQ = [
   X("hour", EXT, "What could you talk about for an hour?", "Do not get me started on..."),
   X("weekday", EXT, "What does a really good weekday look like?", "It starts with...")
 ];
-
 const dq = document.getElementById("dq"), dbody = document.getElementById("dbody"), dbar = document.getElementById("dbar");
 let dFlow = [], dPos = 0, dAns = {};
-
-function openDQ() {
-  dFlow = DQ.slice(); dPos = 0; dAns = {};
-  dq.classList.add("open"); dq.scrollTop = 0; document.body.classList.add("locked"); renderDQ();
-}
+function openDQ() { dFlow = DQ.slice(); dPos = 0; dAns = {}; dq.classList.add("open"); dq.scrollTop = 0; document.body.classList.add("locked"); renderDQ(); }
 function closeDQ() { dq.classList.remove("open"); document.body.classList.remove("locked"); }
 document.querySelectorAll("[data-open-dq]").forEach(b => b.addEventListener("click", openDQ));
 document.getElementById("dclose").addEventListener("click", closeDQ);
-
 function dDrop(id) {
   dFlow.filter(x => x.parent === id).forEach(k => { dDrop(k.id); delete dAns[k.id]; });
   dFlow = dFlow.filter(x => x.parent !== id);
@@ -936,13 +778,21 @@ function renderDQEnd() {
   document.getElementById("dDone").addEventListener("click", closeDQ);
 }
 
+/* shared canvas sizing */
+function fit(cv) {
+  const d = Math.min(2, window.devicePixelRatio || 1), w = cv.clientWidth, h = cv.clientHeight;
+  if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
+  const c = cv.getContext("2d");
+  c.setTransform(d, 0, 0, d, 0, 0);
+  return { c, w, h };
+}
+
 /* =====================================================================
-   THE DATE RUN
-   Each round is [question, left option, right option, receipt label].
-   Add, remove or reword rounds freely. Raise GATE_MS to slow the game down.
-   Your own runner drawing: upload run-1.png and run-2.png.
+   THE DATE RUN. Rounds are [question, left, right, receipt label].
+   Speed: lower START_MS or MIN_MS to make it even faster.
+   Your own runner: upload run-1.png and run-2.png.
    ===================================================================== */
-const GATE_MS = 4500;
+const START_MS = 2400, STEP_MS = 140, MIN_MS = 1200;
 const ROUNDS = [
   ["When are we going?", "Morning", "Evening", "Time"],
   ["What kind of date?", "Coffee walk", "Proper dinner", "Plan"],
@@ -954,109 +804,353 @@ const ROUNDS = [
   ["Who's paying?", "We split it", "We take turns", "Bill"],
   ["And after?", "Vanilla ice cream", "A long walk", "After"]
 ];
+const art = ["run-1.png", "run-2.png"].map(src => { const i = new Image(); i.src = src; return i; });
+const artReady = () => art.every(i => i.complete && i.naturalWidth > 0);
+
+function drawScene(c, w, h, dist, x) {
+  const hz = h * .38, depth = h * .54, half = Math.min(w * .6, h * .62), cam = x * .35;
+  const px = (u, z) => w / 2 + (u - cam) * half / z, py = z => hz + depth / z;
+  const quad = (u1, u2, z1, z2, col) => {
+    c.fillStyle = col; c.beginPath();
+    c.moveTo(px(u1, z1), py(z1)); c.lineTo(px(u2, z1), py(z1)); c.lineTo(px(u2, z2), py(z2)); c.lineTo(px(u1, z2), py(z2));
+    c.fill();
+  };
+  const sky = c.createLinearGradient(0, 0, 0, hz);
+  sky.addColorStop(0, "#1F0C05"); sky.addColorStop(1, "#7c0f1a");
+  c.fillStyle = sky; c.fillRect(0, 0, w, hz);
+  c.fillStyle = "#C6AE93"; c.beginPath(); c.arc(w / 2, hz, h * .09, Math.PI, 0); c.fill();
+  c.fillStyle = "#2c1109"; c.fillRect(0, hz, w, h - hz);
+  quad(-1, 1, .5, 60, "#530309");
+  const off = dist % 2, base = Math.floor(dist / 2);
+  for (let i = 20; i >= 0; i--) {
+    const z = i * 2 - off + .6, z1 = Math.max(.5, z), z2 = Math.max(.5, z + 1);
+    if ((i + base) % 2 === 0) quad(-1, 1, z1, z2, "#6b0b15");
+    quad(-.015, .015, z1, z2, "#C6AE93");
+  }
+  quad(-1.07, -1, .5, 60, "#C6AE93"); quad(1, 1.07, .5, 60, "#C6AE93");
+  const o4 = dist % 4, b4 = Math.floor(dist / 4);
+  for (let i = 9; i >= 0; i--) {
+    const z = i * 4 - o4 + 1;
+    if (z < .7) continue;
+    const top = py(z) - h * .62 / z;
+    c.strokeStyle = "#E8E2DA"; c.lineWidth = Math.max(1, 12 / z); c.lineCap = "round";
+    [-1.35, 1.35].forEach(u => {
+      c.beginPath(); c.moveTo(px(u, z), py(z)); c.lineTo(px(u, z), top); c.stroke();
+      c.fillStyle = "#C6AE93"; c.beginPath(); c.arc(px(u, z), top, Math.max(2, 20 / z), 0, 7); c.fill();
+    });
+    if ((i + b4) % 3 === 0) {
+      c.beginPath(); c.moveTo(px(-1.35, z), top); c.quadraticCurveTo(px(0, z), top - h * .38 / z, px(1.35, z), top); c.stroke();
+    }
+  }
+  c.strokeStyle = "rgba(246,242,236,.35)"; c.lineWidth = 2;
+  for (let k = 0; k < 16; k++) {
+    const t = (dist * .12 + k * .137) % 1, side = k % 2 ? 1 : -1;
+    const sx = w / 2 + side * (w * .14 + t * w * .5), sy = hz + ((k * 53) % 100 / 100 - .55) * h * .7 * t;
+    c.beginPath(); c.moveTo(sx, sy); c.lineTo(sx + side * 60 * t, sy + (sy - hz) * .18 * t); c.stroke();
+  }
+  drawRunner(c, px(x, 1), py(1), Math.min(h * .24, 200), dist);
+}
+
+function drawRunner(c, cx, feet, H, dist) {
+  const s = Math.sin(dist * 2), bob = Math.abs(s) * H * .05;
+  c.fillStyle = "rgba(0,0,0,.35)"; c.beginPath(); c.ellipse(cx, feet, H * .22, H * .05, 0, 0, 7); c.fill();
+  if (artReady()) {
+    const img = art[Math.floor(dist / 1.6) % 2], iw = H * img.naturalWidth / img.naturalHeight;
+    c.drawImage(img, cx - iw / 2, feet - H - bob, iw, H);
+    return;
+  }
+  const line = (x1, y1, x2, y2, col, lw) => { c.strokeStyle = col; c.lineWidth = lw; c.lineCap = "round"; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); };
+  const dot = (x, y, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
+  [-1, 1].forEach(side => {
+    const lift = Math.max(0, s * side) * H * .2;
+    line(cx + side * H * .07, feet - H * .4 - bob, cx + side * H * .1, feet - lift - H * .04, "#1F0C05", H * .09);
+    dot(cx + side * H * .1, feet - lift - H * .04, H * .055, "#F6F2EC");
+    line(cx + side * H * .12, feet - H * .66 - bob, cx + side * H * .27, feet - H * .46 - bob + s * side * H * .11, "#E8D9C5", H * .065);
+  });
+  c.fillStyle = "#C6AE93"; c.beginPath(); c.ellipse(cx, feet - H * .54 - bob, H * .15, H * .19, 0, 0, 7); c.fill();
+  dot(cx, feet - H * .83 - bob, H * .14, "#1F0C05");
+  line(cx, feet - H * .84 - bob, cx - s * H * .12, feet - H * .6 - bob, "#1F0C05", H * .1);
+  dot(cx, feet - H * .88 - bob, H * .035, "#C6AE93");
+}
 
 const run = document.getElementById("run"), rbody = document.getElementById("rbody"), rbar = document.getElementById("rbar");
-const art = ["run-1.png", "run-2.png"].map(src => { const i = new Image(); i.src = src; return i; });
 let G = null;
-
-function stopRun() { if (G) { cancelAnimationFrame(G.raf); clearTimeout(G.timer); G = null; } }
+function stopRun() { if (G) { cancelAnimationFrame(G.raf); G = null; } }
 function openRun() { run.classList.add("open"); run.scrollTop = 0; document.body.classList.add("locked"); runIntro(); }
 function closeRun() { stopRun(); run.classList.remove("open"); document.body.classList.remove("locked"); }
 document.querySelectorAll("[data-open-run]").forEach(b => b.addEventListener("click", openRun));
 document.getElementById("rclose").addEventListener("click", closeRun);
-
 function runIntro() {
   stopRun(); rbar.style.width = "0%";
-  rbody.innerHTML = '<span class="eyebrow">Mini game</span><h2>The date run</h2><p>Two choices come at you. Move your mouse, drag your finger or use the arrow keys to run into the one you want.</p><button class="btn" style="justify-self:start" type="button" id="rGo">Start running</button>';
+  rbody.innerHTML = '<span class="eyebrow">Mini game</span><h2>The date run</h2><p>Two boards fly at you. Swipe, move your mouse or use the arrow keys to run into the one you want. It gets faster.</p><button class="btn" style="justify-self:start" type="button" id="rGo">Go</button>';
   document.getElementById("rGo").addEventListener("click", startRun);
 }
-
 function startRun() {
   stopRun();
-  const useArt = art.every(i => i.complete && i.naturalWidth > 0);
-  const figure = useArt ? '<img src="run-1.png" alt="">' : '<div class="doll"><i class="leg a"></i><i class="leg b"></i><i class="torso"></i><i class="head"></i></div>';
-  rbody.innerHTML = '<div class="stage" id="stage"><div class="ask" id="ask" aria-live="polite"></div><div class="gates" id="gates"><div class="gate"></div><div class="gate"></div></div><div class="runner" id="runner">' + figure + '</div></div><p class="fine" id="rHint" role="status" style="text-align:center"></p>';
+  rbody.innerHTML = '<div class="stage" id="stage"><canvas id="runCv"></canvas><div class="hud"><div class="ask" id="ask" aria-live="polite"></div><div class="hint" id="rHint" role="status"></div></div><button class="qclose xbtn" type="button" id="rExit" aria-label="Close game">&times;</button><div class="gate"></div><div class="gate"></div></div>';
   const stage = document.getElementById("stage");
-  G = {
-    stage, ask: document.getElementById("ask"), gates: document.getElementById("gates"), runner: document.getElementById("runner"),
-    hint: document.getElementById("rHint"), img: useArt ? stage.querySelector(".runner img") : null,
-    x: .5, target: .5, round: 0, p: 0, locked: false, picks: [], frame: 0, clock: 0, last: performance.now(), raf: 0, timer: 0
-  };
-  const steer = e => {
+  G = { stage, cv: document.getElementById("runCv"), gates: [...stage.querySelectorAll(".gate")], ask: document.getElementById("ask"), hint: document.getElementById("rHint"),
+        x: 0, target: 0, round: 0, p: 0, dist: 0, locked: false, wait: 0, picks: [], last: performance.now(), raf: 0 };
+  document.getElementById("rExit").addEventListener("click", closeRun);
+  let downX = null, swiped = false;
+  stage.addEventListener("pointerdown", e => { downX = e.clientX; swiped = false; });
+  stage.addEventListener("pointermove", e => {
     if (!G) return;
-    const r = stage.getBoundingClientRect();
-    G.target = Math.max(.18, Math.min(.82, (e.clientX - r.left) / r.width));
-  };
-  stage.addEventListener("pointermove", steer);
-  stage.addEventListener("pointerdown", steer);
+    if (e.pointerType === "mouse") G.target = Math.max(-.6, Math.min(.6, (e.clientX - stage.clientWidth / 2) / (stage.clientWidth * .25)));
+    else if (downX !== null && Math.abs(e.clientX - downX) > 24) { G.target = e.clientX < downX ? -.5 : .5; downX = e.clientX; swiped = true; }
+  });
+  stage.addEventListener("pointerup", e => {
+    if (G && e.pointerType !== "mouse" && !swiped && !e.target.closest("button")) G.target = e.clientX < stage.clientWidth / 2 ? -.5 : .5;
+    downX = null;
+  });
   nextRound();
   G.raf = requestAnimationFrame(tick);
 }
-
 function nextRound() {
   const r = ROUNDS[G.round];
   G.p = 0; G.locked = false;
   G.ask.textContent = r[0];
-  [...G.gates.children].forEach((g, k) => { g.textContent = r[k + 1]; g.className = "gate"; });
-  G.hint.textContent = "Run left or right.";
-  rbar.style.width = (G.round / ROUNDS.length * 100) + "%";
+  G.gates.forEach((g, k) => { g.textContent = r[k + 1]; g.className = "gate"; });
+  G.hint.textContent = (G.round + 1) + " of " + ROUNDS.length + ": left or right?";
 }
-
 function tick(now) {
   if (!G) return;
   const dt = Math.max(0, Math.min(50, now - G.last)); G.last = now;
-  G.x += (G.target - G.x) * Math.min(1, dt / 90);
-  G.runner.style.left = (G.x * 100) + "%";
-  const side = G.x < .45 ? 0 : G.x > .55 ? 1 : -1;
+  G.x += (G.target - G.x) * Math.min(1, dt / 70);
+  G.dist += (11 + G.round * 1.5) * dt / 1000;
+  const side = G.x < -.12 ? 0 : G.x > .12 ? 1 : -1;
   if (!G.locked) {
-    [...G.gates.children].forEach((g, k) => g.classList.toggle("lean", k === side));
-    G.p = Math.min(1, G.p + dt / GATE_MS);
-    const from = G.ask.offsetHeight + 20, to = G.stage.clientHeight - 196;
-    G.gates.style.transform = "translateY(" + (from + (Math.max(from, to) - from) * G.p) + "px)";
+    G.gates.forEach((g, k) => g.classList.toggle("lean", k === side));
+    G.p = Math.min(1, G.p + dt / Math.max(MIN_MS, START_MS - G.round * STEP_MS));
     if (G.p >= 1) {
-      if (side >= 0) choose(side);
-      else G.hint.textContent = "Move left or right to choose.";
+      if (side >= 0) {
+        const r = ROUNDS[G.round];
+        G.locked = true; G.wait = 380;
+        G.gates[side].classList.add("picked"); G.gates[1 - side].classList.add("missed");
+        G.picks.push([r[3], r[side + 1]]);
+        G.hint.textContent = "Noted: " + r[side + 1];
+      } else { G.p = 0; G.hint.textContent = "Pick a side!"; }
     }
+  } else {
+    G.wait -= dt;
+    if (G.wait <= 0) { G.round++; if (G.round >= ROUNDS.length) return finishRun(); nextRound(); }
   }
-  if (G.img) {
-    G.clock += dt;
-    if (G.clock > 180) { G.clock = 0; G.frame = 1 - G.frame; G.img.src = art[G.frame].src; }
-  }
+  const f = fit(G.cv);
+  drawScene(f.c, f.w, f.h, G.dist, G.x);
+  const hz = f.h * .38, y = hz + (f.h * .64 - hz) * G.p, k = Math.min(1, .45 + .6 * G.p * G.p);
+  const spread = Math.min(f.w * (.14 + .13 * G.p), 90 + 120 * G.p), gw = Math.min(f.w * .45, 270);
+  G.gates.forEach((g, i) => {
+    g.style.width = gw + "px";
+    g.style.transform = "translate(" + (f.w / 2 + (i ? spread : -spread)) + "px," + (y + Math.sin(G.dist + i * 2) * 5) + "px) translate(-50%,-50%) scale(" + k + ")";
+  });
   G.raf = requestAnimationFrame(tick);
 }
-
-function choose(side) {
-  const r = ROUNDS[G.round];
-  G.locked = true;
-  G.gates.children[side].classList.add("picked");
-  G.picks.push([r[3], r[side + 1]]);
-  G.hint.textContent = "Noted: " + r[side + 1];
-  G.timer = setTimeout(() => {
-    G.round++;
-    if (G.round < ROUNDS.length) nextRound(); else finishRun();
-  }, 700);
-}
-
 function finishRun() {
   const picks = G.picks.slice();
   stopRun(); rbar.style.width = "100%";
-  rbody.innerHTML = '<span class="eyebrow">Your date receipt</span><h2>It\'s a plan. Almost.</h2><div class="receipt">' +
-    picks.map(p => "<div><span>" + esc(p[0]) + "</span><b>" + esc(p[1]) + "</b></div>").join("") +
-    '</div><div id="rSend"></div><div class="qnav"><button class="btn ghost" type="button" id="rAgain">Run it again</button><button class="btn" type="button" id="rDone">Back to the board</button></div>';
+  rbody.innerHTML = '<span class="eyebrow">Your date receipt</span><h2>It\'s a plan. Almost.</h2><div class="receipt">' + picks.map(p => "<div><span>" + esc(p[0]) + "</span><b>" + esc(p[1]) + "</b></div>").join("") +
+    '</div><div id="rSend"></div><div class="qnav"><button class="btn ghost" type="button" id="rAgain">Run it again</button><button class="btn" type="button" id="rDone">Back to the page</button></div>';
   addSendBox(document.getElementById("rSend"), "date run", picks.map(p => p[0] + ": " + p[1]).join("\n"));
   document.getElementById("rAgain").addEventListener("click", startRun);
   document.getElementById("rDone").addEventListener("click", closeRun);
 }
 
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape" && dq.classList.contains("open")) closeDQ();
-  if (!run.classList.contains("open")) return;
-  if (e.key === "Escape") closeRun();
-  else if (G && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
-    e.preventDefault();
-    G.target = e.key === "ArrowLeft" ? .25 : .75;
+/* moving preview of the run on the page */
+const preview = document.getElementById("runPreview");
+let pvRaf = 0, pvDist = 0, pvLast = 0;
+function drawPreview() { const f = fit(preview); drawScene(f.c, f.w, f.h, pvDist, Math.sin(pvDist / 7) * .45); }
+function previewLoop(now) {
+  pvDist += Math.min(50, Math.max(0, now - pvLast)) * .008; pvLast = now;
+  if (!document.body.classList.contains("locked")) drawPreview();
+  pvRaf = requestAnimationFrame(previewLoop);
+}
+
+/* =====================================================================
+   THE DATE MAZE. Edit GOOD and BAD to change what appears.
+   GOOD: [icon, message, points]  BAD: [icon, message, points, startX, startY]
+   ===================================================================== */
+const ROUND_SECONDS = 45;
+const GOOD = [
+  ["💐", "You brought her flowers", 15], ["🌳", "Park date", 15], ["🍨", "Vanilla ice cream", 10],
+  ["☕", "Black coffee together", 10], ["🍓", "Strawberries", 10], ["📚", "Asked what she's reading", 20]
+];
+const BAD = [["👻", "You ghosted her", -30, 1, 1], ["⏰", "10 minutes late", -15, 9, 1], ["📱", "On your phone all date", -20, 5, 3]];
+const MAP = ["###########", "#....#....#", "#.##.#.##.#", "#.........#", "#.##.#.##.#", "#....#....#", "##.#...#.##", "#....#....#", "#.##.#.##.#", "#.........#", "#.##.#.##.#", "#....#....#", "###########"];
+const COLS = 11, ROWS = 13;
+const DIRS = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] };
+const OPP = { left: "right", right: "left", up: "down", down: "up" };
+const isPath = (x, y) => !!MAP[y] && MAP[y][x] === ".";
+const can = (m, d) => !!d && isPath(m.x + DIRS[d][0], m.y + DIRS[d][1]);
+const mover = (x, y) => ({ x, y, tx: x, ty: y, t: 0, dir: null });
+const where = m => [m.x + (m.tx - m.x) * m.t, m.y + (m.ty - m.y) * m.t];
+
+const mazeCv = document.getElementById("mazeCv"), mazeBox = document.getElementById("mazeBox"), mazeOver = document.getElementById("mazeOver");
+const mazeMsg = document.getElementById("mazeMsg");
+let M, mazeRaf = 0, mazeVisible = true;
+
+function resetMaze() {
+  M = { running: false, time: ROUND_SECONDS, score: 0, me: mover(5, 9), want: null, safe: 0, next: 0, items: [], coins: new Set(), log: {}, last: 0,
+        foes: BAD.map(b => Object.assign(mover(b[3], b[4]), { info: b })) };
+  fillCoins();
+  for (let i = 0; i < 3; i++) spawnItem();
+  mazeHud();
+}
+function fillCoins() {
+  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) if (isPath(x, y) && !(x === M.me.x && y === M.me.y)) M.coins.add(x + "," + y);
+}
+function spawnItem() {
+  const cells = [];
+  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++)
+    if (isPath(x, y) && Math.abs(x - M.me.x) + Math.abs(y - M.me.y) > 3 && !M.items.some(i => i.x === x && i.y === y)) cells.push([x, y]);
+  const c = cells[Math.floor(Math.random() * cells.length)];
+  M.items.push({ x: c[0], y: c[1], info: GOOD[M.next++ % GOOD.length] });
+}
+function mazeHud() {
+  document.getElementById("mazeScore").textContent = "Date points: " + M.score;
+  document.getElementById("mazeTime").textContent = Math.max(0, Math.ceil(M.time)) + "s";
+}
+function record(info) {
+  M.score += info[2]; M.log[info[1]] = (M.log[info[1]] || 0) + 1;
+  mazeMsg.textContent = info[0] + " " + info[1] + " (" + (info[2] > 0 ? "+" : "") + info[2] + ")";
+}
+function arrive() {
+  const me = M.me;
+  if (M.coins.delete(me.x + "," + me.y)) M.score += 1;
+  const k = M.items.findIndex(i => i.x === me.x && i.y === me.y);
+  if (k >= 0) { record(M.items[k].info); M.items.splice(k, 1); spawnItem(); }
+  if (!M.coins.size) fillCoins();
+}
+function advance(m, cells, choose, onArrive) {
+  let left = cells;
+  while (left > 0.0001) {
+    if (m.x === m.tx && m.y === m.ty) {
+      const d = choose(m);
+      if (!d) return;
+      m.dir = d; m.tx = m.x + DIRS[d][0]; m.ty = m.y + DIRS[d][1]; m.t = 0;
+    }
+    const step = Math.min(left, 1 - m.t);
+    m.t += step; left -= step;
+    if (m.t >= 0.999) { m.x = m.tx; m.y = m.ty; m.t = 0; if (onArrive) onArrive(); }
   }
+}
+const chooseMe = m => can(m, M.want) ? M.want : can(m, m.dir) ? m.dir : null;
+function chooseFoe(f) {
+  let o = Object.keys(DIRS).filter(d => can(f, d));
+  if (o.length > 1) o = o.filter(d => d !== OPP[f.dir]);
+  if (Math.random() < .35) {
+    const gap = d => Math.abs(f.x + DIRS[d][0] - M.me.x) + Math.abs(f.y + DIRS[d][1] - M.me.y);
+    return o.sort((a, b) => gap(a) - gap(b))[0];
+  }
+  return o[Math.floor(Math.random() * o.length)];
+}
+function setDir(d) {
+  if (!M.running) return;
+  M.want = d;
+  const m = M.me;
+  if ((m.x !== m.tx || m.y !== m.ty) && m.dir === OPP[d]) {
+    [m.x, m.tx] = [m.tx, m.x]; [m.y, m.ty] = [m.ty, m.y]; m.t = 1 - m.t; m.dir = d;
+  }
+}
+function updateMaze(dt) {
+  M.time -= dt / 1000; M.safe -= dt;
+  advance(M.me, dt * .0048, chooseMe, arrive);
+  const speed = .0022 + (ROUND_SECONDS - M.time) * .000018;
+  M.foes.forEach(f => {
+    advance(f, dt * speed, chooseFoe);
+    const a = where(f), b = where(M.me);
+    if (M.safe <= 0 && Math.hypot(a[0] - b[0], a[1] - b[1]) < .65) {
+      record(f.info); M.safe = 1400;
+      Object.assign(f, mover(f.info[3], f.info[4]));
+    }
+  });
+  mazeHud();
+  if (M.time <= 0) endMaze();
+}
+function drawMaze() {
+  const f = fit(mazeCv), c = f.c, s = f.w / COLS;
+  c.fillStyle = "#2c1109"; c.fillRect(0, 0, f.w, f.h);
+  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) if (MAP[y][x] === "#") {
+    c.fillStyle = "#530309"; c.fillRect(x * s + 1, y * s + 1, s - 2, s - 2);
+    c.strokeStyle = "rgba(198,174,147,.55)"; c.lineWidth = 1; c.strokeRect(x * s + 4, y * s + 4, s - 8, s - 8);
+  }
+  const dot = (x, y, r, col) => { c.fillStyle = col; c.beginPath(); c.arc((x + .5) * s, (y + .5) * s, r * s, 0, 7); c.fill(); };
+  const icon = (ch, x, y) => { c.font = (s * .62) + "px system-ui"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#1F0C05"; c.fillText(ch, (x + .5) * s, (y + .54) * s); };
+  M.coins.forEach(k => { const p = k.split(",").map(Number); dot(p[0], p[1], .1, "#C6AE93"); });
+  M.items.forEach(i => { dot(i.x, i.y, .46, "#F6F2EC"); icon(i.info[0], i.x, i.y); });
+  M.foes.forEach(foe => { const p = where(foe); dot(p[0], p[1], .48, "#b3202e"); dot(p[0], p[1], .38, "#E8E2DA"); icon(foe.info[0], p[0], p[1]); });
+  const p = where(M.me);
+  if (M.safe <= 0 || Math.floor(M.safe / 120) % 2) {
+    dot(p[0], p[1], .44, "#C6AE93");
+    const hx = (p[0] + .5) * s, hy = (p[1] + .5) * s, r = s * .11;
+    c.fillStyle = "#530309"; c.beginPath(); c.arc(hx - r, hy - r * .4, r * 1.1, 0, 7); c.arc(hx + r, hy - r * .4, r * 1.1, 0, 7); c.fill();
+    c.beginPath(); c.moveTo(hx - r * 2.05, hy); c.lineTo(hx, hy + r * 2.3); c.lineTo(hx + r * 2.05, hy); c.fill();
+  }
+}
+function mazeLoop(now) {
+  if (!M.running) return;
+  const dt = Math.max(0, Math.min(50, now - M.last)); M.last = now;
+  if (mazeVisible && !document.body.classList.contains("locked")) updateMaze(dt);
+  drawMaze();
+  if (M.running) mazeRaf = requestAnimationFrame(mazeLoop);
+}
+function startMaze() {
+  cancelAnimationFrame(mazeRaf);
+  resetMaze(); M.running = true; M.last = performance.now();
+  mazeOver.hidden = true; mazeMsg.textContent = "Go!"; mazeBox.classList.add("playing");
+  mazeVisible = true;
+  document.getElementById("mazeHud").scrollIntoView({ block: "start", behavior: "smooth" });
+  mazeRaf = requestAnimationFrame(mazeLoop);
+}
+function endMaze() {
+  M.running = false; mazeBox.classList.remove("playing");
+  const verdict = M.score >= 150 ? "Second date. Obviously." : M.score >= 70 ? "Promising. Keep going." : "Bring flowers next time.";
+  const did = Object.keys(M.log).map(k => k + " x" + M.log[k]).join(", ");
+  document.getElementById("mazeTitle").textContent = M.score + " date points";
+  document.getElementById("mazeText").textContent = verdict + (did ? " You did: " + did + "." : "");
+  document.getElementById("mazeStart").textContent = "Play again";
+  mazeMsg.textContent = ""; mazeOver.hidden = false;
+}
+document.getElementById("mazeStart").addEventListener("click", startMaze);
+document.querySelectorAll("#pad button").forEach(b => {
+  b.addEventListener("pointerdown", e => { e.preventDefault(); setDir(b.dataset.dir); });
+  b.addEventListener("click", () => setDir(b.dataset.dir));
 });
+let swipe = null;
+mazeCv.addEventListener("pointerdown", e => { swipe = [e.clientX, e.clientY]; });
+mazeCv.addEventListener("pointermove", e => {
+  if (!swipe) return;
+  const dx = e.clientX - swipe[0], dy = e.clientY - swipe[1];
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) return;
+  setDir(Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? "left" : "right") : (dy < 0 ? "up" : "down"));
+  swipe = [e.clientX, e.clientY];
+});
+["pointerup", "pointercancel"].forEach(n => mazeCv.addEventListener(n, () => { swipe = null; }));
+
+/* ---- keyboard ---- */
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    if (quiz.classList.contains("open")) closeQuiz();
+    if (dq.classList.contains("open")) closeDQ();
+    if (run.classList.contains("open")) closeRun();
+    return;
+  }
+  const d = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down", a: "left", d: "right", w: "up", s: "down" }[e.key];
+  if (!d || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  if (G && (d === "left" || d === "right")) { e.preventDefault(); G.target = d === "left" ? -.5 : .5; }
+  else if (M.running && mazeVisible && !document.body.classList.contains("locked")) { e.preventDefault(); setDir(d); }
+});
+
+/* ---- start things up ---- */
+resetMaze(); drawMaze(); drawPreview();
+window.addEventListener("resize", () => { drawMaze(); drawPreview(); });
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(es => { mazeVisible = es[es.length - 1].intersectionRatio >= .4; }, { threshold: [0, .4] }).observe(mazeCv);
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  new IntersectionObserver(es => {
+    cancelAnimationFrame(pvRaf);
+    if (es[es.length - 1].isIntersecting && !calm) { pvLast = performance.now(); pvRaf = requestAnimationFrame(previewLoop); }
+  }).observe(preview);
+}
 </script>
 </body>
 </html>
