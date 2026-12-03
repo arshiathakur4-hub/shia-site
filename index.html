@@ -136,14 +136,6 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .shape-arch .pic { aspect-ratio: 3 / 4; border-radius: 999px 999px 16px 16px; }
 .photo-tile figcaption { font-family: var(--display); font-style: italic; font-size: 26px; line-height: 1.05; text-align: center; padding: 2px 6px 6px; }
 
-/* portrait: your own art, with code-moved irises behind it (not shown until you add it back) */
-.portrait { position: relative; aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; }
-.portrait svg { width: 100%; height: 100%; display: block; }
-.portrait .wait {
-  position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 16px;
-  background: repeating-linear-gradient(135deg, var(--champagne) 0 2px, var(--pearl) 2px 16px);
-  font-family: var(--mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase;
-}
 .strike { text-decoration: line-through; text-decoration-thickness: 2px; opacity: .7; }
 .book { display: grid; gap: 4px; border-left: 6px solid var(--cherry); padding-left: 14px; }
 .book strong { font-family: var(--display); font-weight: 400; font-size: 32px; line-height: 1; }
@@ -156,7 +148,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .list li:last-child { border-bottom: 0; padding-bottom: 0; }
 .list b { font-family: var(--display); font-weight: 400; font-size: 22px; line-height: 1.1; }
 .field { display: grid; gap: 6px; }
-.field label { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.field label, .lbl { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
 .input {
   width: 100%; border: 1.5px solid var(--cocoa); background: var(--white); border-radius: 8px; padding: 10px 14px;
 }
@@ -172,9 +164,9 @@ select.input { appearance: auto; }
 .c-ink .star.on { color: var(--champagne); }
 .btn[disabled] { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
 
-/* ---------- quiz ---------- */
-#quiz { position: fixed; inset: 0; z-index: 40; display: none; background: rgba(31,12,5,.7); overflow-y: auto; padding: 20px; }
-#quiz.open { display: block; }
+/* ---------- pop-up windows (quiz, date questions, date run) ---------- */
+.modal { position: fixed; inset: 0; z-index: 40; display: none; background: rgba(31,12,5,.7); overflow-y: auto; padding: 20px; }
+.modal.open { display: block; }
 .qcard {
   max-width: 600px; margin: 4vh auto; background: var(--paper); border-radius: 22px; padding: clamp(20px, 4vw, 36px);
   display: grid; gap: 20px; position: relative;
@@ -205,9 +197,46 @@ select.input { appearance: auto; }
 .verdict { padding: 22px; border-radius: 16px; display: grid; gap: 8px; }
 .stamp { display: inline-block; justify-self: start; padding: 5px 12px; border-radius: 4px; background: var(--cherry); color: var(--paper); font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
 
+/* ---------- date run game ---------- */
+.stage {
+  position: relative; height: min(60vh, 480px); min-height: 360px; border-radius: 16px; overflow: hidden;
+  background: var(--cherry); border-left: 10px solid var(--champagne); border-right: 10px solid var(--champagne);
+  touch-action: none; user-select: none; -webkit-user-select: none; cursor: ew-resize;
+}
+.stage::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% - 2px); width: 4px; opacity: .6;
+  background: linear-gradient(var(--champagne) 50%, transparent 50%) 0 0 / 4px 44px;
+  animation: road .5s linear infinite;
+}
+@keyframes road { to { background-position: 0 44px; } }
+.ask {
+  position: absolute; top: 10px; left: 10px; right: 10px; z-index: 2; pointer-events: none;
+  background: var(--paper); border-radius: 12px; padding: 10px 14px; text-align: center;
+  font-family: var(--display); font-style: italic; font-size: 28px; line-height: 1.05;
+}
+.gates { position: absolute; top: 0; left: 0; right: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 0 10px; }
+.gate {
+  height: 92px; display: grid; place-items: center; text-align: center; padding: 10px;
+  border-radius: 50px 50px 12px 12px; background: var(--pearl); border: 2px solid var(--champagne); font-weight: 600; line-height: 1.2;
+}
+.gate.lean { background: var(--champagne); border-color: var(--paper); }
+.gate.picked { background: var(--ink); color: var(--paper); transform: scale(1.05); }
+.runner { position: absolute; z-index: 1; bottom: 10px; left: 50%; width: 72px; height: 104px; transform: translateX(-50%); pointer-events: none; }
+.runner img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.doll i { position: absolute; display: block; background: var(--ink); }
+.doll .head { left: 18px; top: 2px; width: 36px; height: 36px; border-radius: 50%; }
+.doll .torso { left: 15px; top: 34px; width: 42px; height: 46px; border-radius: 22px 22px 8px 8px; background: var(--champagne); }
+.doll .leg { top: 78px; width: 10px; height: 26px; border-radius: 6px; animation: step .3s ease-in-out infinite alternate; }
+.doll .leg.a { left: 23px; }
+.doll .leg.b { left: 39px; animation-delay: -.3s; }
+@keyframes step { from { height: 26px; } to { height: 14px; } }
+.receipt { background: var(--white); border: 1.5px dashed var(--cocoa); border-radius: 12px; padding: 18px; display: grid; gap: 10px; font-family: var(--mono); font-size: 13px; }
+.receipt div { display: flex; justify-content: space-between; gap: 14px; padding-bottom: 8px; border-bottom: 1px dotted rgba(83,3,9,.3); }
+.receipt b { text-align: right; font-weight: 500; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .tile, #splash, .btn, .opt, #noBtn, .qprog i, .star { transition: none; animation: none; }
+  .tile, #splash, .btn, .opt, #noBtn, .qprog i, .star, .stage::before, .doll .leg { transition: none; animation: none; }
 }
 </style>
 </head>
@@ -228,6 +257,8 @@ select.input { appearance: auto; }
       <nav class="nav" aria-label="Sections">
         <a href="#board">The board</a>
         <a href="https://substack.com/@itsprout" target="_blank" rel="noopener">Substack</a>
+        <button type="button" data-open-dq>Date questions</button>
+        <button type="button" data-open-run>Play</button>
         <button class="go" type="button" data-open-quiz>Are we compatible?</button>
       </nav>
     </header>
@@ -237,6 +268,7 @@ select.input { appearance: auto; }
       <p>Look around, steal a book idea, and take the quiz if you are feeling brave. It ends with a verdict, and the verdict is final.</p>
       <div class="hero-actions">
         <button class="btn alt" type="button" data-open-quiz>Take the quiz</button>
+        <button class="btn ghost-l" type="button" data-open-run>Go on a date run</button>
         <a class="btn ghost-l" href="https://substack.com/@itsprout" target="_blank" rel="noopener">Read my Substack</a>
       </div>
     </section>
@@ -251,6 +283,13 @@ select.input { appearance: auto; }
       </div>
       <h2>About me</h2>
       <p>Hi, I'm Shia. I'm 5'9". I'm getting used to wearing heels, because the long-term goal is to become a tree. I read, I write, I cook, and I vibe-code things like this at midnight.</p>
+    </article>
+
+    <article class="tile c-tomato">
+      <span class="eyebrow">Mini game</span>
+      <h2>The date run</h2>
+      <p>Run into the answers you want. At the end you get a receipt for our date.</p>
+      <button class="btn alt" style="justify-self:start" type="button" data-open-run>Start running</button>
     </article>
 
     <article class="tile c-tomato">
@@ -270,6 +309,13 @@ select.input { appearance: auto; }
       <div class="bar" role="img" aria-label="40 percent read"><i></i></div>
       <p>I read Six of Crows, and now I will read every book by her, because she is the one.</p>
       <p class="fine">Opinions so far: I've always loved how she writes and how she talks. I'm personally an atheist, but more than believing in God, I've believed in the idea of things going wrong, because that's how the world is. There's always some kind of wrong pulling in. I have opinions on religion and on higher powers, and they might not be the conventional ones, but I like thinking they aren't all good. She gets me into that headspace.</p>
+    </article>
+
+    <article class="tile c-blush">
+      <span class="eyebrow">Open me</span>
+      <h2>Simple date questions</h2>
+      <p>Who pays, what's your lazy dinner, and tell me about your best friend. Skip whatever you like.</p>
+      <button class="btn" style="justify-self:start" type="button" data-open-dq>Ask me things</button>
     </article>
 
     <figure class="tile photo-tile shape-circle c-mint">
@@ -424,7 +470,7 @@ Deleted the app.<small>True story</small></p>
 </div>
 
 <!-- Quiz -->
-<div id="quiz" role="dialog" aria-modal="true" aria-label="Compatibility quiz">
+<div class="modal" id="quiz" role="dialog" aria-modal="true" aria-label="Compatibility quiz">
   <div class="qcard">
     <div class="qtop">
       <div class="qprog" aria-hidden="true"><i id="qbar" style="width:0%"></i></div>
@@ -434,10 +480,31 @@ Deleted the app.<small>True story</small></p>
   </div>
 </div>
 
+<!-- Date questions -->
+<div class="modal" id="dq" role="dialog" aria-modal="true" aria-label="Simple date questions">
+  <div class="qcard">
+    <div class="qtop">
+      <div class="qprog" aria-hidden="true"><i id="dbar" style="width:0%"></i></div>
+      <button class="qclose" id="dclose" type="button" aria-label="Close questions">&times;</button>
+    </div>
+    <div id="dbody" style="display:grid;gap:20px"></div>
+  </div>
+</div>
+
+<!-- Date run -->
+<div class="modal" id="run" role="dialog" aria-modal="true" aria-label="The date run game">
+  <div class="qcard">
+    <div class="qtop">
+      <div class="qprog" aria-hidden="true"><i id="rbar" style="width:0%"></i></div>
+      <button class="qclose" id="rclose" type="button" aria-label="Close game">&times;</button>
+    </div>
+    <div id="rbody" style="display:grid;gap:16px"></div>
+  </div>
+</div>
+
 <script>
 /* ---- Settings you will edit ----
-   FORM_ENDPOINT: paste a Formspree (or similar) form URL so messages reach your inbox.
-   Left empty, nothing is sent anywhere. */
+   FORM_ENDPOINT: your Formspree form URL, so messages reach your inbox. */
 const FORM_ENDPOINT = "https://formspree.io/f/mljbzodv";
 const MATCH_THRESHOLD = 60; // score out of 100 needed for "You should match"
 
@@ -738,6 +805,258 @@ function renderResult() {
     say(st, r, "Sent. I'll be in touch.");
   });
 }
+
+/* ---- optional send box, used by the date questions and the date run ---- */
+function addSendBox(box, type, summary) {
+  box.innerHTML = '<form class="field" style="gap:12px" novalidate>' +
+    '<label class="field"><span class="lbl">Your name (optional)</span><input class="input" name="who" type="text" autocomplete="name"></label>' +
+    '<label class="field"><span class="lbl">Hinge name or Instagram, if you want a reply</span><input class="input" name="reach" type="text" autocomplete="off"></label>' +
+    '<p class="fine">Nothing is sent unless you press the button. It reaches my inbox through Formspree.</p>' +
+    '<button class="btn" type="submit">Send it to Shia</button><p class="status" role="status"></p></form>';
+  const f = box.querySelector("form");
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    const st = f.querySelector(".status"), b = f.querySelector("button");
+    b.disabled = true; st.textContent = "Sending...";
+    const r = await sendToShia({ type, name: f.elements.who.value.trim(), contact: f.elements.reach.value.trim(), answers: summary });
+    say(st, r, "Sent. Thank you.");
+    if (!r.ok) b.disabled = false;
+  });
+}
+
+/* =====================================================================
+   SIMPLE DATE QUESTIONS
+   To show your own answer after someone replies, type it inside the quotes
+   in SHIA_SAYS. Leave it empty to show nothing.
+   ===================================================================== */
+const SHIA_SAYS = {
+  pays: "", feminist: "", offend: "", sisters: "", friends: "", red: "", green: "",
+  cook: "", since: "", dish: "", lazy: "", recipe: "",
+  tattoo: "", outfit: "", bestie: "", btrait: "", hour: "", weekday: ""
+};
+const C = (id, ch, q, opts) => ({ id, ch, type: "choice", q, opts });
+const X = (id, ch, q, ph) => ({ id, ch, type: "text", q, ph });
+const POL = "The politics of it", FLG = "Flags", KIT = "Kitchen", INK = "Ink and fits", PPL = "Your people", EXT = "Two more";
+
+const COOKMORE = [
+  X("since", KIT, "When did you learn to cook?", "I learned when..."),
+  X("dish", KIT, "What's your favourite dish to cook?", "I love making...")
+];
+const WANTMORE = C("more", INK, "Do you want more?", [["Yes"], ["Maybe"], ["I'm done"]]);
+const HASINK = [
+  C("talk", INK, "Would you want to talk about them?", [
+    ["Sure", [X("story", INK, "Tell me about one.", "This one is...")]],
+    ["Not yet"]
+  ]),
+  WANTMORE
+];
+const NOINK = [C("want", INK, "Do you want to get one?", [
+  ["Yes", [X("idea", INK, "What would you get?", "I'd get...")]],
+  ["Maybe"], ["No"]
+])];
+
+const DQ = [
+  C("pays", POL, "Who do you think pays on the first date?", [["I do"], ["They do"], ["We split it"], ["Whoever asked"], ["We take turns"]]),
+  C("feminist", POL, "Are you a feminist?", [["Yes"], ["No"], ["Let me explain", [X("fem_x", POL, "Go on, explain.", "For me...")]]]),
+  C("offend", POL, "Does it offend you if someone is a feminist?", [["Not at all"], ["Yes"], ["Depends", [X("off_x", POL, "Depends on what?", "It depends on...")]]]),
+  C("sisters", POL, "Do you have sisters?", [["Yes"], ["No"], ["Cousins who count"]]),
+  C("friends", POL, "Do you have female friends?", [["Yes, close ones"], ["A few"], ["Not really"]]),
+  X("red", FLG, "What do you consider a red flag?", "My red flag is..."),
+  X("green", FLG, "What's a major green flag?", "I love it when someone..."),
+  C("cook", KIT, "Do you like to cook?", [["Love it", COOKMORE], ["When I have to", COOKMORE], ["I'm learning", COOKMORE], ["Not at all"]]),
+  X("lazy", KIT, "What's your lazy dinner?", "When I can't be bothered..."),
+  X("recipe", KIT, "Recommend me one recipe.", "Make this..."),
+  C("tattoo", INK, "Do you have any tattoos?", [["Yes", HASINK], ["No", NOINK]]),
+  X("outfit", INK, "Is there an outfit you really love?", "The one with..."),
+  X("bestie", PPL, "Who's your best friend?", "A first name or nickname is plenty."),
+  X("btrait", PPL, "What's your favourite trait of theirs?", "They always..."),
+  X("hour", EXT, "What could you talk about for an hour?", "Do not get me started on..."),
+  X("weekday", EXT, "What does a really good weekday look like?", "It starts with...")
+];
+
+const dq = document.getElementById("dq"), dbody = document.getElementById("dbody"), dbar = document.getElementById("dbar");
+let dFlow = [], dPos = 0, dAns = {};
+
+function openDQ() {
+  dFlow = DQ.slice(); dPos = 0; dAns = {};
+  dq.classList.add("open"); dq.scrollTop = 0; document.body.classList.add("locked"); renderDQ();
+}
+function closeDQ() { dq.classList.remove("open"); document.body.classList.remove("locked"); }
+document.querySelectorAll("[data-open-dq]").forEach(b => b.addEventListener("click", openDQ));
+document.getElementById("dclose").addEventListener("click", closeDQ);
+
+function dDrop(id) {
+  dFlow.filter(x => x.parent === id).forEach(k => { dDrop(k.id); delete dAns[k.id]; });
+  dFlow = dFlow.filter(x => x.parent !== id);
+}
+function dNext(s) {
+  const mine = SHIA_SAYS[s.id];
+  if (!mine || !dAns[s.id]) { dPos++; return renderDQ(); }
+  dbody.innerHTML = '<p class="fine">' + esc(s.q) + '</p><div class="verdict c-blush"><span class="stamp">Shia says</span><h2>' + esc(mine) + '</h2></div><div class="qnav"><span></span><button class="btn" type="button" id="dGo">Next</button></div>';
+  document.getElementById("dGo").addEventListener("click", () => { dPos++; renderDQ(); });
+}
+function renderDQ() {
+  dbar.style.width = Math.min(100, dPos / dFlow.length * 100) + "%";
+  if (dPos >= dFlow.length) return renderDQEnd();
+  const s = dFlow[dPos];
+  const backHtml = dPos > 0 ? '<button class="btn ghost" type="button" id="dBack">Back</button>' : "<span></span>";
+  let html = '<span class="eyebrow">' + esc(s.ch) + "</span><h2>" + esc(s.q) + "</h2>";
+  if (s.type === "choice") {
+    html += '<div class="opts">' + s.opts.map((o, k) => '<button class="opt" type="button" data-k="' + k + '">' + esc(o[0]) + "</button>").join("") + "</div>";
+    html += '<div class="qnav">' + backHtml + '<button class="btn ghost" type="button" id="dSkip">Skip</button></div>';
+    dbody.innerHTML = html;
+    dbody.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => {
+      const o = s.opts[+b.dataset.k];
+      dDrop(s.id); dAns[s.id] = o[0];
+      if (o[1]) dFlow.splice(dFlow.indexOf(s) + 1, 0, ...o[1].map(k => Object.assign({}, k, { parent: s.id })));
+      dNext(s);
+    }));
+    document.getElementById("dSkip").addEventListener("click", () => { dDrop(s.id); delete dAns[s.id]; dPos++; renderDQ(); });
+  } else {
+    html += '<textarea class="input" id="dText" aria-label="Your answer" placeholder="' + esc(s.ph) + '"></textarea>';
+    html += '<div class="qnav">' + backHtml + '<button class="btn" type="button" id="dGo">Skip</button></div>';
+    dbody.innerHTML = html;
+    const ta = document.getElementById("dText"), go = document.getElementById("dGo");
+    ta.value = dAns[s.id] || ""; go.textContent = ta.value.trim() ? "Next" : "Skip";
+    ta.addEventListener("input", () => { go.textContent = ta.value.trim() ? "Next" : "Skip"; });
+    go.addEventListener("click", () => { dAns[s.id] = ta.value.trim(); dNext(s); });
+  }
+  const bk = document.getElementById("dBack"); if (bk) bk.addEventListener("click", () => { dPos--; renderDQ(); });
+}
+function renderDQEnd() {
+  dbar.style.width = "100%";
+  const done = dFlow.filter(s => dAns[s.id]);
+  let html = "<h2>That's everything.</h2>";
+  if (done.length) html += '<ul class="list">' + done.map(s => "<li><b>" + esc(s.q) + "</b><span>" + esc(dAns[s.id]) + "</span></li>").join("") + '</ul><div id="dSend"></div>';
+  else html += "<p>You skipped all of it. Mysterious.</p>";
+  html += '<div class="qnav"><button class="btn ghost" type="button" id="dAgain">Start over</button><button class="btn" type="button" id="dDone">Back to the board</button></div>';
+  dbody.innerHTML = html;
+  if (done.length) addSendBox(document.getElementById("dSend"), "date questions", done.map(s => s.q + " " + dAns[s.id]).join("\n"));
+  document.getElementById("dAgain").addEventListener("click", openDQ);
+  document.getElementById("dDone").addEventListener("click", closeDQ);
+}
+
+/* =====================================================================
+   THE DATE RUN
+   Each round is [question, left option, right option, receipt label].
+   Add, remove or reword rounds freely. Raise GATE_MS to slow the game down.
+   Your own runner drawing: upload run-1.png and run-2.png.
+   ===================================================================== */
+const GATE_MS = 4500;
+const ROUNDS = [
+  ["When are we going?", "Morning", "Evening", "Time"],
+  ["What kind of date?", "Coffee walk", "Proper dinner", "Plan"],
+  ["Pick a place.", "The aquarium", "A museum", "Place"],
+  ["First on the table?", "Starters", "Straight to pizza", "Food"],
+  ["Pineapple on pizza?", "Yes, bring it", "Absolutely not", "Pineapple"],
+  ["What are you wearing?", "Dressed up", "Comfy, with Converse", "Outfit"],
+  ["What are we drinking?", "Black coffee", "Cocktails", "Drink"],
+  ["Who's paying?", "We split it", "We take turns", "Bill"],
+  ["And after?", "Vanilla ice cream", "A long walk", "After"]
+];
+
+const run = document.getElementById("run"), rbody = document.getElementById("rbody"), rbar = document.getElementById("rbar");
+const art = ["run-1.png", "run-2.png"].map(src => { const i = new Image(); i.src = src; return i; });
+let G = null;
+
+function stopRun() { if (G) { cancelAnimationFrame(G.raf); clearTimeout(G.timer); G = null; } }
+function openRun() { run.classList.add("open"); run.scrollTop = 0; document.body.classList.add("locked"); runIntro(); }
+function closeRun() { stopRun(); run.classList.remove("open"); document.body.classList.remove("locked"); }
+document.querySelectorAll("[data-open-run]").forEach(b => b.addEventListener("click", openRun));
+document.getElementById("rclose").addEventListener("click", closeRun);
+
+function runIntro() {
+  stopRun(); rbar.style.width = "0%";
+  rbody.innerHTML = '<span class="eyebrow">Mini game</span><h2>The date run</h2><p>Two choices come at you. Move your mouse, drag your finger or use the arrow keys to run into the one you want.</p><button class="btn" style="justify-self:start" type="button" id="rGo">Start running</button>';
+  document.getElementById("rGo").addEventListener("click", startRun);
+}
+
+function startRun() {
+  stopRun();
+  const useArt = art.every(i => i.complete && i.naturalWidth > 0);
+  const figure = useArt ? '<img src="run-1.png" alt="">' : '<div class="doll"><i class="leg a"></i><i class="leg b"></i><i class="torso"></i><i class="head"></i></div>';
+  rbody.innerHTML = '<div class="stage" id="stage"><div class="ask" id="ask" aria-live="polite"></div><div class="gates" id="gates"><div class="gate"></div><div class="gate"></div></div><div class="runner" id="runner">' + figure + '</div></div><p class="fine" id="rHint" role="status" style="text-align:center"></p>';
+  const stage = document.getElementById("stage");
+  G = {
+    stage, ask: document.getElementById("ask"), gates: document.getElementById("gates"), runner: document.getElementById("runner"),
+    hint: document.getElementById("rHint"), img: useArt ? stage.querySelector(".runner img") : null,
+    x: .5, target: .5, round: 0, p: 0, locked: false, picks: [], frame: 0, clock: 0, last: performance.now(), raf: 0, timer: 0
+  };
+  const steer = e => {
+    if (!G) return;
+    const r = stage.getBoundingClientRect();
+    G.target = Math.max(.18, Math.min(.82, (e.clientX - r.left) / r.width));
+  };
+  stage.addEventListener("pointermove", steer);
+  stage.addEventListener("pointerdown", steer);
+  nextRound();
+  G.raf = requestAnimationFrame(tick);
+}
+
+function nextRound() {
+  const r = ROUNDS[G.round];
+  G.p = 0; G.locked = false;
+  G.ask.textContent = r[0];
+  [...G.gates.children].forEach((g, k) => { g.textContent = r[k + 1]; g.className = "gate"; });
+  G.hint.textContent = "Run left or right.";
+  rbar.style.width = (G.round / ROUNDS.length * 100) + "%";
+}
+
+function tick(now) {
+  if (!G) return;
+  const dt = Math.max(0, Math.min(50, now - G.last)); G.last = now;
+  G.x += (G.target - G.x) * Math.min(1, dt / 90);
+  G.runner.style.left = (G.x * 100) + "%";
+  const side = G.x < .45 ? 0 : G.x > .55 ? 1 : -1;
+  if (!G.locked) {
+    [...G.gates.children].forEach((g, k) => g.classList.toggle("lean", k === side));
+    G.p = Math.min(1, G.p + dt / GATE_MS);
+    const from = G.ask.offsetHeight + 20, to = G.stage.clientHeight - 196;
+    G.gates.style.transform = "translateY(" + (from + (Math.max(from, to) - from) * G.p) + "px)";
+    if (G.p >= 1) {
+      if (side >= 0) choose(side);
+      else G.hint.textContent = "Move left or right to choose.";
+    }
+  }
+  if (G.img) {
+    G.clock += dt;
+    if (G.clock > 180) { G.clock = 0; G.frame = 1 - G.frame; G.img.src = art[G.frame].src; }
+  }
+  G.raf = requestAnimationFrame(tick);
+}
+
+function choose(side) {
+  const r = ROUNDS[G.round];
+  G.locked = true;
+  G.gates.children[side].classList.add("picked");
+  G.picks.push([r[3], r[side + 1]]);
+  G.hint.textContent = "Noted: " + r[side + 1];
+  G.timer = setTimeout(() => {
+    G.round++;
+    if (G.round < ROUNDS.length) nextRound(); else finishRun();
+  }, 700);
+}
+
+function finishRun() {
+  const picks = G.picks.slice();
+  stopRun(); rbar.style.width = "100%";
+  rbody.innerHTML = '<span class="eyebrow">Your date receipt</span><h2>It\'s a plan. Almost.</h2><div class="receipt">' +
+    picks.map(p => "<div><span>" + esc(p[0]) + "</span><b>" + esc(p[1]) + "</b></div>").join("") +
+    '</div><div id="rSend"></div><div class="qnav"><button class="btn ghost" type="button" id="rAgain">Run it again</button><button class="btn" type="button" id="rDone">Back to the board</button></div>';
+  addSendBox(document.getElementById("rSend"), "date run", picks.map(p => p[0] + ": " + p[1]).join("\n"));
+  document.getElementById("rAgain").addEventListener("click", startRun);
+  document.getElementById("rDone").addEventListener("click", closeRun);
+}
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && dq.classList.contains("open")) closeDQ();
+  if (!run.classList.contains("open")) return;
+  if (e.key === "Escape") closeRun();
+  else if (G && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+    e.preventDefault();
+    G.target = e.key === "ArrowLeft" ? .25 : .75;
+  }
+});
 </script>
 </body>
 </html>
